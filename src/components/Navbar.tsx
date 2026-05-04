@@ -1,0 +1,144 @@
+'use client';
+
+import Link from 'next/link';
+import { ShoppingCart, User, Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useCartStore } from '@/store/useCartStore';
+import { motion, AnimatePresence } from 'framer-motion';
+import { supabase } from '@/lib/supabase';
+import { User as UserType } from '@supabase/supabase-js';
+
+export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<UserType | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const totalItems = useCartStore((state) => state.getTotalItems());
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      setUser(user);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    setMounted(true);
+    return () => subscription.unsubscribe();
+  }, []);
+
+  return (
+    <nav className="sticky top-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center">
+            <Link href="/" className="font-serif text-3xl font-bold text-champagne tracking-tight hover:text-brand-gold transition-colors">
+              NUTRIQUE
+            </Link>
+          </div>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link href="/shop" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
+              Shop
+            </Link>
+            <Link href="/about" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
+              Our Story
+            </Link>
+            <Link href="/contact" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
+              Contact
+            </Link>
+          </div>
+
+          {/* Icons */}
+          <div className="hidden md:flex items-center space-x-6">
+            <Link href={user ? "/dashboard" : "/login"} className="text-champagne p-2 hover:bg-gold-dim rounded-full transition-all">
+              <User size={24} />
+            </Link>
+            <Link href="/cart" className="text-champagne p-2 hover:bg-gold-dim rounded-full transition-all relative">
+              <ShoppingCart size={24} />
+              {mounted && totalItems > 0 && (
+                <span className="absolute top-0 right-0 bg-brand-gold text-obsidian text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden flex items-center space-x-4">
+            <Link href="/cart" className="text-champagne relative">
+              <ShoppingCart size={24} />
+              {mounted && totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-brand-gold text-obsidian text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-champagne p-2"
+            >
+              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-obsidian border-b border-gold-border overflow-hidden"
+          >
+            <div className="px-4 pt-2 pb-6 space-y-4">
+              <Link
+                href="/shop"
+                className="block text-xl font-serif text-champagne"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Shop
+              </Link>
+              <Link
+                href="/about"
+                className="block text-xl font-serif text-champagne"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Our Story
+              </Link>
+              <Link
+                href="/contact"
+                className="block text-xl font-serif text-champagne"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Contact
+              </Link>
+              <Link
+                href={user ? "/dashboard" : "/login"}
+                className="block text-xl font-serif text-champagne"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {user ? 'My Account' : 'Sign In'}
+              </Link>
+              {user && (
+                <button
+                  onClick={() => {
+                    supabase.auth.signOut();
+                    setIsMenuOpen(false);
+                  }}
+                  className="block text-xl font-serif text-red-500"
+                >
+                  Sign Out
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+}

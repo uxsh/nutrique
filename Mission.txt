@@ -1,0 +1,58 @@
+Project Mission: Nutrique Production-Grade Build
+1. Identity & Design Language
+
+Brand Name: Nutrique (Premium Dry-Fruits & Nuts).
+
+Target Audience: Health-conscious luxury consumers.
+
+Color Palette: #064E3B (Deep Forest Green), #FDFCF0 (Warm Cream), #D4AF37 (Antique Gold).
+
+Typography: Playfair Display (Serif) for headings; Inter (Sans-serif) for functional UI and body text.
+
+2. Core Technical Architecture (The "Zero-Cost" Stack)
+
+Frontend: Next.js 14+ (App Router).
+
+Export Strategy: Must use output: 'export' in next.config.js for Static Site Generation (SSG).
+
+Hosting: Configure for Cloudflare Pages (Unlimited Bandwidth).
+
+Database: Supabase (PostgreSQL) using the @supabase/supabase-js client.
+
+Styling: Tailwind CSS with a mobile-first, responsive grid.
+
+3. Functional Modules to Develop
+
+Auth Module: Implement Google OAuth using Supabase Auth. Create a "Protected" user dashboard to view order history.
+
+Product Engine: Build a dynamic catalog fetching from a Supabase products table. Each product needs: Name, Description, Weight, Price (in Paise/Cents), Images (via Cloudinary/Unsplash), and Stock Status.
+
+Shopping Cart: Create a persistent cart using localStorage or Zustand for state management.
+
+Payment Integration: * Integrate Razorpay Standard Checkout on the frontend.
+
+Develop a Cloudflare Worker (JavaScript/TypeScript) to serve as a backend for:
+
+create-order: Validates price against DB and generates a Razorpay Order ID.
+
+webhook-handler: Listens for payment.captured from Razorpay, verifies the HMAC signature, and updates the Supabase orders table.
+
+4. Advanced Requirements for "Total Control"
+
+Type Safety: Use TypeScript for all components and database schemas.
+
+SEO: Implement the Next.js Metadata API for all static pages (Home, Shop, About).
+
+Performance: Enable next/image (unoptimized for static export) or integrate Cloudinary for automated WebP/Avif delivery.
+
+Security: Enable Row Level Security (RLS) in the SQL setup scripts so users can only access their own order data.
+
+5. Deliverables
+
+Full Next.js project structure with Tailwind configuration.
+
+schema.sql for Supabase (Tables: profiles, products, orders).
+
+wrangler.toml and code for the Cloudflare Worker (Razorpay logic).
+
+A README.md detailing how to link the custom domain from the GitHub Student Pack to Cloudflare Pages.
