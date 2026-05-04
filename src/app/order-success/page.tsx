@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Package, ArrowRight, Mail } from 'lucide-react';
 import Link from 'next/link';
 
-export default function OrderSuccessPage() {
+function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get('order_id');
   const [order, setOrder] = useState<any>(null);
@@ -110,3 +110,16 @@ export default function OrderSuccessPage() {
     </div>
   );
 }
+
+export default function OrderSuccessPage() {
+  return (
+    <Suspense fallback={
+      <div className="bg-obsidian min-h-screen flex items-center justify-center">
+        <div className="h-12 w-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <OrderSuccessContent />
+    </Suspense>
+  );
+}
+
