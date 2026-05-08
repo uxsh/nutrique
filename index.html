@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUTRIQUE — Daily Nutrition. Already Decided.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F5F0E8;
+            --warm-white: #FAF8F4;
+            --charcoal: #1A1814;
+            --dark: #0E0D0B;
+            --gold: #B8986A;
+            --gold-light: #D4B48A;
+            --gold-pale: #EDE0C8;
+            --muted: #8A8070;
+            --border: rgba(184, 152, 106, 0.2);
+            --border-strong: rgba(184, 152, 106, 0.45);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: normal;
+        }
+
+        .cursor-ring {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(184, 152, 106, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.12s ease;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 28px 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(14, 13, 11, 0.95), transparent);
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border-strong);
+            padding: 10px 24px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: rgba(184, 152, 106, 0.08);
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+        }
+
+        /* ─── SECTION 1: HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 0 64px;
+            gap: 64px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 75% 50%, rgba(184, 152, 106, 0.05) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184, 152, 106, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 6vw, 88px);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--cream);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-sub {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 48px;
+            max-width: 360px;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 16px 40px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.3s;
+        }
+
+        .btn-ghost::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--gold);
+        }
+
+        .btn-ghost:hover::after {
+            width: 40px;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pouch-wrapper {
+            position: relative;
+            width: 340px;
+            height: 440px;
+        }
+
+        .pouch-bg {
+            position: absolute;
+            inset: -40px;
+            background: radial-gradient(ellipse at center, rgba(184, 152, 106, 0.08) 0%, transparent 65%);
+            border-radius: 50%;
+            animation: breathe 6s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        .pouch {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #2A2720 0%, #1C1A16 40%, #252218 100%);
+            border-radius: 24px 24px 60px 60px;
+            border: 1px solid rgba(184, 152, 106, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow:
+                inset 0 1px 0 rgba(184, 152, 106, 0.15),
+                inset -1px 0 0 rgba(184, 152, 106, 0.05),
+                0 40px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .pouch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 28px;
+            background: rgba(184, 152, 106, 0.12);
+            border-radius: 0 0 50% 50%;
+        }
+
+        .pouch-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .pouch-tagline {
+            font-size: 8px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: rgba(184, 152, 106, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .pouch-divider {
+            width: 48px;
+            height: 1px;
+            background: var(--border-strong);
+            margin-bottom: 32px;
+        }
+
+        .pouch-info {
+            text-align: center;
+        }
+
+        .pouch-info .weight {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--cream);
+        }
+
+        .pouch-info .label {
+            font-size: 8px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .pouch-seal {
+            position: absolute;
+            bottom: 32px;
+            font-size: 8px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(184, 152, 106, 0.35);
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: -24px;
+            left: -32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 2;
+        }
+
+        .stat-pill {
+            background: rgba(26, 24, 20, 0.95);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .stat-pill .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .stat-pill .label {
+            font-size: 8px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .badge-fssai {
+            position: absolute;
+            top: 24px;
+            right: -24px;
+            background: rgba(26, 24, 20, 0.95);
+            border: 1px solid var(--border-strong);
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .badge-fssai .label {
+            font-size: 8px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .badge-fssai .sub {
+            font-size: 7px;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInUp 2s ease 1.5s both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: var(--border-strong);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gold);
+            animation: scrollDown 2s ease infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                top: -100%;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .scroll-text {
+            font-size: 7px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── SECTION WRAPPER ─── */
+        .section-wrapper {
+            padding: 120px 64px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* ─── SECTION 2: PROBLEM ─── */
+        .problem {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 96px;
+            align-items: start;
+        }
+
+        .problem-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 4vw, 60px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 40px;
+        }
+
+        .problem-headline em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .problem-statement {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 24px;
+            letter-spacing: 0.03em;
+        }
+
+        .problem-close {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--cream);
+            border-left: 1px solid var(--gold);
+            padding-left: 24px;
+            margin-top: 40px;
+        }
+
+        .problem-right {
+            padding-top: 20px;
+        }
+
+        .pain-item {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .pain-item:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .pain-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            padding-top: 2px;
+            min-width: 24px;
+        }
+
+        .pain-text {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+        }
+
+        .pain-text strong {
+            color: var(--cream);
+            font-weight: 400;
+        }
+
+        /* ─── SECTION 3: SOLUTION ─── */
+        .solution {
+            background: #0A0906;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .solution-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 4.5vw, 64px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 80px;
+            max-width: 600px;
+        }
+
+        .steps-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            align-items: start;
+            gap: 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 48px 32px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 300;
+            color: rgba(184, 152, 106, 0.12);
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .step-icon {
+            width: 56px;
+            height: 56px;
+            border: 1px solid var(--border-strong);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.2;
+        }
+
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-desc {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-connector {
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .step-connector::before {
+            content: '';
+            display: block;
+            height: 1px;
+            width: 40px;
+            background: linear-gradient(to right, var(--border-strong), transparent);
+        }
+
+        .step-connector::after {
+            content: '';
+            display: block;
+            height: 1px;
+            width: 40px;
+            background: linear-gradient(to left, var(--border-strong), transparent);
+        }
+
+        .step-connector span {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        /* ─── SECTION 4: PRODUCT ─── */
+        .product {
+            background: var(--dark);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 64px;
+        }
+
+        .product-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+        }
+
+        .product-sub {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            max-width: 240px;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .product-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .product-card {
+            background: #111009;
+            border: 1px solid var(--border);
+            padding: 56px 48px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s;
+        }
+
+        .product-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .product-card.featured {
+            border-color: rgba(184, 152, 106, 0.35);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(ellipse at top right, rgba(184, 152, 106, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-tag {
+            font-size: 8px;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border-strong);
+            padding: 6px 14px;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .card-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .card-specs {
+            list-style: none;
+            margin-bottom: 48px;
+        }
+
+        .card-specs li {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-specs li::before {
+            content: '';
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .card-specs li span {
+            color: var(--cream);
+        }
+
+        .card-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .price-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 300;
+            color: var(--cream);
+        }
+
+        .price-period {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+        }
+
+        .card-btn {
+            display: block;
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--cream);
+            padding: 16px 32px;
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            cursor: none;
+            transition: all 0.3s;
+        }
+
+        .card-btn:hover {
+            background: rgba(184, 152, 106, 0.08);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .card-btn.primary {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .card-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        /* ─── SECTION 5: WHY ─── */
+        .why {
+            background: #0A0906;
+            border-top: 1px solid var(--border);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .why-item {
+            padding: 48px;
+            border: 1px solid var(--border);
+            transition: border-color 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item:hover {
+            border-color: var(--border-strong);
+        }
+
+        .why-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(184, 152, 106, 0.2), transparent);
+        }
+
+        .why-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .why-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1;
+        }
+
+        .why-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .why-arrow {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .why-desc {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1.9;
+            color: var(--muted);
+        }
+
+        /* ─── SECTION 6: HABIT ─── */
+        .habit {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+        }
+
+        .habit-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 96px;
+            align-items: center;
+        }
+
+        .habit-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 52px);
+            font-weight: 300;
+            line-height: 1.15;
+            color: var(--cream);
+            margin-bottom: 32px;
+        }
+
+        .habit-desc {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+            margin-bottom: 48px;
+        }
+
+        .habit-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .habit-feat {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        .habit-feat:hover {
+            border-color: var(--border-strong);
+        }
+
+        .feat-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .feat-label {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            flex: 1;
+        }
+
+        .feat-badge {
+            font-size: 8px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+        }
+
+        /* Habit visual — streak calendar */
+        .streak-ui {
+            border: 1px solid var(--border);
+            padding: 40px;
+            background: #0A0906;
+        }
+
+        .streak-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .streak-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--cream);
+        }
+
+        .streak-count {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .streak-label {
+            font-size: 8px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+
+        .cal-day {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: rgba(184, 152, 106, 0.05);
+            border: 1px solid rgba(184, 152, 106, 0.08);
+        }
+
+        .cal-day.done {
+            background: rgba(184, 152, 106, 0.35);
+            border-color: rgba(184, 152, 106, 0.5);
+        }
+
+        .cal-day.today {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .cal-day.empty {
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .streak-footer {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .streak-stat .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--cream);
+        }
+
+        .streak-stat .lbl {
+            font-size: 8px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── SECTION 7: TRUST ─── */
+        .trust {
+            background: #0A0906;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            margin-top: 64px;
+        }
+
+        .trust-item {
+            padding: 48px 36px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .trust-item:hover {
+            border-color: var(--border-strong);
+        }
+
+        .trust-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .trust-label {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .trust-divider {
+            width: 1px;
+            background: var(--border);
+            height: 80%;
+            align-self: center;
+        }
+
+        .certifications {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+        }
+
+        .cert-pill {
+            border: 1px solid var(--border-strong);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cert-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .cert-text {
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── SECTION 8: SUBSCRIPTION ─── */
+        .subscription {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+        }
+
+        .subscription-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 96px;
+            align-items: center;
+        }
+
+        .subscription-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 4.5vw, 64px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 32px;
+        }
+
+        .subscription-headline em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .subscription-desc {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+        }
+
+        .sub-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid var(--border);
+        }
+
+        .perk-row {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .perk-row:last-child {
+            border-bottom: none;
+        }
+
+        .perk-icon {
+            color: var(--gold);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .perk-text {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .perk-text strong {
+            color: var(--cream);
+            font-weight: 400;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ─── SECTION 9: SOCIAL PROOF ─── */
+        .proof {
+            background: #0A0906;
+            border-top: 1px solid var(--border);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 64px;
+        }
+
+        .testimonial {
+            padding: 48px 40px;
+            border: 1px solid var(--border);
+            transition: border-color 0.4s;
+        }
+
+        .testimonial:hover {
+            border-color: var(--border-strong);
+        }
+
+        .quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 300;
+            color: rgba(184, 152, 106, 0.2);
+            line-height: 0.8;
+            margin-bottom: 24px;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.65;
+            color: var(--cream);
+            margin-bottom: 32px;
+        }
+
+        .quote-divider {
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .quote-role {
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            color: rgba(184, 152, 106, 0.5);
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .proof-ticker {
+            text-align: center;
+            margin-top: 64px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        .ticker-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .ticker-label {
+            font-size: 9px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            max-width: 140px;
+            line-height: 1.8;
+        }
+
+        .ticker-divider {
+            width: 1px;
+            height: 60px;
+            background: var(--border);
+        }
+
+        /* ─── SECTION 10: FINAL CTA ─── */
+        .final-cta {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184, 152, 106, 0.06) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta-eyebrow {
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+        }
+
+        .cta-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(44px, 6vw, 80px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-headline em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .cta-sub {
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 56px;
+            line-height: 1.8;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .btn-large {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 20px 56px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-large:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .cta-note {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .cta-horizontal-rule {
+            width: 80px;
+            height: 1px;
+            background: var(--border-strong);
+            margin: 0 auto 48px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 48px 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--muted);
+        }
+
+        .footer-text {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            color: rgba(138, 128, 112, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.45s;
+        }
+
+        /* Horizontal rule gold */
+        .gold-rule {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-pale), transparent);
+            margin: 0;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">NUTRIQUE</a>
+        <ul class="nav-links">
+            <li><a href="#product">Shop</a></li>
+            <li><a href="#why">Our Story</a></li>
+            <li><a href="#trust">Contact</a></li>
+        </ul>
+        <a href="#cta" class="nav-cta">Stay Consistent</a>
+    </nav>
+
+    <!-- ─── SECTION 1: HERO ─── -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Daily Nutrition</div>
+            <h1 class="hero-headline">
+                Daily nutrition.<br><em>Already</em><br>decided.
+            </h1>
+            <p class="hero-sub">
+                30 pre-measured pouches. Eat one daily.<br>
+                Stay consistent — without thinking about it.
+            </p>
+            <div class="hero-actions">
+                <a href="#cta" class="btn-primary">Start your 30-day pack</a>
+                <a href="#solution" class="btn-ghost">See how it works</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="pouch-wrapper">
+                <div class="pouch-bg"></div>
+                <div class="pouch">
+                    <div class="pouch-logo">NUTRIQUE</div>
+                    <div class="pouch-tagline">Daily Nutrition System</div>
+                    <div class="pouch-divider"></div>
+                    <div class="pouch-info">
+                        <div class="weight">42g</div>
+                        <div class="label">30x Adult Daily Pouch</div>
+                        <br>
+                        <div class="weight">30g</div>
+                        <div class="label">30x Kids Daily Pouch</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- ─── SECTION 2: PROBLEM ─── -->
+    <section class="problem">
+        <div class="section-wrapper">
+            <div class="section-label reveal">The Problem</div>
+            <div class="problem-grid">
+                <div class="problem-left">
+                    <h2 class="problem-headline reveal">
+                        You don't lack<br><em>knowledge.</em><br>You lack consistency.
+                    </h2>
+                    <p class="problem-statement reveal reveal-delay-1">
+                        Every high-performing individual knows what good nutrition looks like.
+                        The research is available. The awareness is there. Yet most default
+                        to convenience when life demands more.
+                    </p>
+                    <blockquote class="problem-close reveal reveal-delay-2">
+                        That's the real problem.
+                    </blockquote>
+                </div>
+                <div class="problem-right">
+                    <div class="pain-item reveal">
+                        <div class="pain-number">01</div>
+                        <p class="pain-text">
+                            <strong>You skip healthy eating on busy days.</strong>
+                            Not because you don't care — but because decisions take energy you don't have.
+                        </p>
+                    </div>
+                    <div class="pain-item reveal reveal-delay-1">
+                        <div class="pain-number">02</div>
+                        <p class="pain-text">
+                            <strong>You overeat or undereat without realising.</strong>
+                            Without measured portions, intake drifts — daily, silently.
+                        </p>
+                    </div>
+                    <div class="pain-item reveal reveal-delay-2">
+                        <div class="pain-number">03</div>
+                        <p class="pain-text">
+                            <strong>You replace nutrition with convenience.</strong>
+                            And convenience is rarely optimised for your body.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SECTION 3: SOLUTION ─── -->
+    <section class="solution" id="solution">
+        <div class="section-wrapper">
+            <div class="section-label reveal">The System</div>
+            <h2 class="solution-headline reveal">
+                We removed<br>the decision.
+            </h2>
+            <div class="steps-row">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <div class="step-title">Receive</div>
+                    <div class="step-desc">Monthly pack arrives at your door. 30 individually measured pouches.</div>
+                </div>
+                <div class="step-connector reveal reveal-delay-1"><span></span></div>
+                <div class="step reveal reveal-delay-1">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <div class="step-title">Consume</div>
+                    <div class="step-desc">One pouch daily. No measuring. No thinking. Already decided.</div>
+                </div>
+                <div class="step-connector reveal reveal-delay-2"><span></span></div>
+                <div class="step reveal reveal-delay-2">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 1l4 4-4 4" />
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                            <path d="M7 23l-4-4 4-4" />
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                        </svg>
+                    </div>
+                    <div class="step-title">Repeat</div>
+                    <div class="step-desc">Monthly cycle continues. Consistency builds itself over time.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SECTION 4: PRODUCT ─── -->
+    <section class="product" id="product">
+        <div class="section-wrapper">
+            <div class="product-header">
+                <div>
+                    <div class="section-label reveal">The Collection</div>
+                    <h2 class="product-headline reveal">
+                        Precision.<br>By design.
+                    </h2>
+                </div>
+                <p class="product-sub reveal">Two packs. One system. Every stage of life, accounted for.</p>
+            </div>
+            <div class="product-cards">
+                <div class="product-card featured reveal">
+                    <div class="card-tag">Adult Pack</div>
+                    <div class="card-name">Daily<br>Foundation</div>
+                    <div class="card-subtitle">Your baseline nutrition</div>
+                    <ul class="card-specs">
+                        <li>Weight: <span>42g per pouch</span></li>
+                        <li>Duration: <span>30-day cycle</span></li>
+                        <li>Profile: <span>Balanced daily intake</span></li>
+                        <li>Source: <span>Lab-verified ingredients</span></li>
+                        <li>Origin: <span>20+ years sourced</span></li>
+                    </ul>
+                    <div class="card-price">
+                        <div class="price-amount">₹2,400</div>
+                        <div class="price-period">/ 30-day cycle</div>
+                    </div>
+                    <a href="#cta" class="card-btn primary">Subscribe Monthly</a>
+                </div>
+                <div class="product-card reveal reveal-delay-1">
+                    <div class="card-tag">Kids Pack</div>
+                    <div class="card-name">Growing<br>Minds</div>
+                    <div class="card-subtitle">Built for growing minds</div>
+                    <ul class="card-specs">
+                        <li>Weight: <span>30g per pouch</span></li>
+                        <li>Duration: <span>20-day cycle</span></li>
+                        <li>Profile: <span>Brain + energy focus</span></li>
+                        <li>Source: <span>Gentle, tested formula</span></li>
+                        <li>Origin: <span>Age-specific nutrients</span></li>
+                    </ul>
+                    <div class="card-price">
+                        <div class="price-amount">₹1,600</div>
+                        <div class="price-period">/ 20-day cycle</div>
+                    </div>
+                    <a href="#cta" class="card-btn">Subscribe Monthly</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SECTION 5: WHY ─── -->
+    <section class="why" id="why">
+        <div class="section-wrapper">
+            <div class="section-label reveal">Why It Works</div>
+            <div class="why-grid">
+                <div class="why-item reveal">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="why-title">Removes decision fatigue</div>
+                    <span class="why-arrow">You don't think. You follow.</span>
+                    <p class="why-desc">Decision fatigue depletes willpower before your day is done. Removing the choice
+                        eliminates the cost entirely.</p>
+                </div>
+                <div class="why-item reveal reveal-delay-1">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <path d="M8 21h8m-4-4v4" />
+                        </svg>
+                    </div>
+                    <div class="why-title">Controls portions precisely</div>
+                    <span class="why-arrow">No over-eating. No under-eating.</span>
+                    <p class="why-desc">42g measured to the gram. Every day. The margin for error is zero because we
+                        already did the math.</p>
+                </div>
+                <div class="why-item reveal reveal-delay-2">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0" />
+                            <path d="M12 8v4l3 3" />
+                        </svg>
+                    </div>
+                    <div class="why-title">Builds habit through repetition</div>
+                    <span class="why-arrow">Daily repeat creates compounding effect.</span>
+                    <p class="why-desc">Consistency is a system, not a character trait. The 30-day cycle creates habit
+                        architecture that sustains itself.</p>
+                </div>
+                <div class="why-item reveal reveal-delay-3">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="why-title">Sourced with intent</div>
+                    <span class="why-arrow">Quality without the effort of vetting.</span>
+                    <p class="why-desc">Two decades of sourcing experience means the supply chain has already been
+                        scrutinised so you don't have to be.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ─── SECTION 6: TRUST ─── -->
+    <section class="trust" id="trust">
+        <div class="section-wrapper">
+            <div class="section-label reveal">Our Standards</div>
+            <div class="trust-row">
+                <div class="trust-item reveal">
+                    <div class="trust-num">20+</div>
+                    <div class="trust-label">Years of ingredient sourcing expertise</div>
+                </div>
+                <div class="trust-item reveal reveal-delay-1">
+                    <div class="trust-num">100%</div>
+                    <div class="trust-label">Organic Ingredients</div>
+                </div>
+                <div class="trust-item reveal reveal-delay-2">
+                    <div class="trust-num">42g</div>
+                    <div class="trust-label">Precision-measured to the gram, every pouch</div>
+                </div>
+                <div class="trust-item reveal reveal-delay-3">
+                    <div class="trust-num">0</div>
+                    <div class="trust-label">Artificial fillers, additives, or shortcuts</div>
+                </div>
+            </div>
+            <div class="certifications">
+                <div class="cert-pill reveal">
+                    <div class="cert-dot"></div>
+                    <span class="cert-text">Heritage Quality</span>
+                </div>
+                <div class="cert-pill reveal reveal-delay-1">
+                    <div class="cert-dot"></div>
+                    <span class="cert-text">Lab Tested &amp; Verified</span>
+                </div>
+                <div class="cert-pill reveal reveal-delay-2">
+                    <div class="cert-dot"></div>
+                    <span class="cert-text">Origin-Traced Ingredients</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SECTION 7: SUBSCRIPTION FRAMING ─── -->
+    <section class="subscription">
+        <div class="section-wrapper">
+            <div class="section-label reveal">The Commitment</div>
+            <div class="subscription-inner">
+                <div>
+                    <h2 class="subscription-headline reveal">
+                        This isn't a<br>purchase.<br>It's a<br><em>practice.</em>
+                    </h2>
+                    <p class="subscription-desc reveal reveal-delay-1">
+                        You don't buy consistency. You build it. The monthly subscription
+                        isn't a lock-in — it's the rhythm that makes the system work.
+                        Cancel anytime. Continue everything.
+                    </p>
+                </div>
+                <div class="sub-perks">
+                    <div class="perk-row reveal">
+                        <div class="perk-icon">→</div>
+                        <div class="perk-text">
+                            <strong>Monthly auto-delivery</strong>
+                            Your pack arrives before your last one ends. Zero gaps in your routine.
+                        </div>
+                    </div>
+                    <div class="perk-row reveal reveal-delay-1">
+                        <div class="perk-icon">→</div>
+                        <div class="perk-text">
+                            <strong>Priority sourcing access</strong>
+                            Subscribers receive from the first batch of each cycle.
+                        </div>
+                    </div>
+                    <div class="perk-row reveal reveal-delay-2">
+                        <div class="perk-icon">→</div>
+                        <div class="perk-text">
+                            <strong>Consistent pricing</strong>
+                            Your rate is locked. No inflation adjustments for active subscribers.
+                        </div>
+                    </div>
+                    <div class="perk-row reveal reveal-delay-3">
+                        <div class="perk-icon">→</div>
+                        <div class="perk-text">
+                            <strong>Pause or cancel anytime</strong>
+                            Full control. No contracts. No questions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SECTION 8: FINAL CTA ─── -->
+    <section class="final-cta" id="cta">
+        <div class="section-wrapper" style="text-align: center;">
+            <div class="cta-eyebrow reveal">Begin</div>
+            <div class="cta-horizontal-rule reveal"></div>
+            <h2 class="cta-headline reveal">
+                Start your<br>30-day nutrition<br><em>system.</em>
+            </h2>
+            <p class="cta-sub reveal reveal-delay-1">
+                One decision. Thirty days of follow-through. Already handled.
+            </p>
+            <div class="cta-actions reveal reveal-delay-2">
+                <a href="#product" class="btn-large">Stay Consistent — ₹2,400/month</a>
+            </div>
+            <p class="cta-note reveal reveal-delay-3">Cancel anytime · FSSAI Certified · Delivered monthly</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">NUTRIQUE</div>
+        <div class="footer-text">© 2026 NUTRIQUE · Daily Nutrition System · India</div>
+        <div class="footer-text">Instagram · Twitter · LinkedIn</div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cursor.style.left = (mx - 4) + 'px';
+            cursor.style.top = (my - 4) + 'px';
+        });
+        function animateRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            cursorRing.style.left = (rx - 16) + 'px';
+            cursorRing.style.top = (ry - 16) + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2.5)';
+                cursorRing.style.transform = 'scale(1.4)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorRing.style.transform = 'scale(1)';
+            });
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => io.observe(el));
+
+        // Calendar
+        const grid = document.getElementById('calGrid');
+        const daysInMonth = 31;
+        const todayDay = 23;
+        const emptyBefore = 3;
+        for (let i = 0; i < emptyBefore; i++) {
+            const d = document.createElement('div');
+            d.className = 'cal-day empty';
+            grid.appendChild(d);
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+            const el = document.createElement('div');
+            el.className = 'cal-day' + (d < todayDay ? ' done' : d === todayDay ? ' today' : '');
+            grid.appendChild(el);
+        }
+    </script>
+</body>
+
+</html>

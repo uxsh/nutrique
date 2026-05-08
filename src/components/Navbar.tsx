@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShoppingCart, User, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useCartStore } from '@/store/useCartStore';
@@ -28,26 +29,34 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold-border">
+    <nav className="sticky top-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-charcoal">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="font-serif text-3xl font-bold text-champagne tracking-tight hover:text-brand-gold transition-colors">
-              NUTRIQUE
+            <Link href="/" className="transition-opacity hover:opacity-80">
+              <Image
+                src="/nutrique_logo_white.png"
+                alt="Nutrique Logo"
+                width={160}
+                height={40}
+                className="h-10 w-auto object-contain"
+                style={{ width: 'auto' }}
+                priority
+              />
             </Link>
           </div>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="/shop" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              Shop
+              SHOP
             </Link>
             <Link href="/about" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              Our Story
+              OUR PHILOSOPHY
             </Link>
             <Link href="/contact" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              Contact
+              CONTACT
             </Link>
           </div>
 

@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Midnight Gold Palette */
   --obsidian: #050505;
-  --charcoal: #0F0F0F;
-  --empire-gold: #D4AF37;
-  --soft-gold: #F9E79F;
+  --charcoal: #1A1814;
+  --empire-gold: #B8986A;
+  --soft-gold: #D4B48A;
   --champagne: #F5F5F5;
   --gold-dust: #A0A0A0;
-  --gold-dim: rgba(212, 175, 55, 0.1);
-  --gold-border: rgba(212, 175, 55, 0.2);
-
-  /* Unified Mappings */
+  --gold-dim: #000000;
+  --gold-border: #5e4a26;
   --background: var(--obsidian);
   --foreground: var(--champagne);
   --brand-gold: var(--empire-gold);
   --brand-cream: var(--charcoal);
-  --brand-green: var(--charcoal); /* Removing green for the pure Gold/Dark look */
+  --brand-green: var(--charcoal);
+  --font-serif: var(--font-bebas);
+  --font-sans: var(--font-montserrat);
+  --font-accent: var(--font-accent);
 }
 
 @theme inline {
@@ -24,8 +24,6 @@
   --color-foreground: var(--foreground);
   --color-brand-gold: var(--brand-gold);
   --color-brand-cream: var(--brand-cream);
-  
-  /* Utilities */
   --color-obsidian: var(--obsidian);
   --color-charcoal: var(--charcoal);
   --color-empire-gold: var(--empire-gold);
@@ -34,9 +32,10 @@
   --color-gold-dust: var(--gold-dust);
   --color-gold-dim: var(--gold-dim);
   --color-gold-border: var(--gold-border);
-  
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-inter);
+
+  --font-serif: var(--font-bebas);
+  --font-sans: var(--font-montserrat);
+  --font-accent: var(--font-accent);
 }
 
 body {
@@ -44,7 +43,7 @@ body {
   color: var(--foreground);
 }
 
-/* Global Card/Section Styles for the new theme */
+
 .glass-card {
   background: var(--charcoal);
   border: 1px solid var(--gold-border);

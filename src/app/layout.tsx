@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Bebas_Neue, Montserrat, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-accent",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Nutrique | Premium Dry-Fruits & Nuts",
+  title: "NUTRIQUE | Daily Nutrition. Already Decided.",
   description: "Exquisite nuts and dry fruits for the health-conscious luxury consumer.",
+  icons: {
+    icon: "/favicon.jpg",
+  },
 };
 
 import Navbar from "@/components/Navbar";
@@ -30,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
+      className={`${bebas.variable} ${montserrat.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-obsidian text-champagne">
         <Navbar />

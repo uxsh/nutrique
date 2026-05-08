@@ -175,6 +175,8 @@ export default function CartPage() {
                     <label className="text-[10px] font-bold text-gold-dust/40 uppercase tracking-widest ml-1">Full Name</label>
                     <input 
                       type="text"
+                      id="guest-name"
+                      name="name"
                       value={guestInfo.name}
                       onChange={(e) => setGuestInfo({ ...guestInfo, name: e.target.value })}
                       placeholder="Your full name"
@@ -185,6 +187,8 @@ export default function CartPage() {
                     <label className="text-[10px] font-bold text-gold-dust/40 uppercase tracking-widest ml-1">Email Address</label>
                     <input 
                       type="email"
+                      id="guest-email"
+                      name="email"
                       value={guestInfo.email}
                       onChange={(e) => setGuestInfo({ ...guestInfo, email: e.target.value })}
                       placeholder="name@example.com"

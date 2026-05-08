@@ -16,7 +16,7 @@ export default function Toaster() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-            className="pointer-events-auto group relative flex items-center gap-4 bg-brand-green text-brand-cream p-4 pr-12 rounded-2xl shadow-2xl border border-brand-gold/20 min-w-[300px] overflow-hidden"
+            className="pointer-events-auto group relative flex items-center gap-4 bg-brand-green text-champagne p-4 pr-12 rounded-2xl shadow-2xl border border-brand-gold/20 min-w-[300px] overflow-hidden"
           >
             {/* Background Accent */}
             <div className="absolute top-0 left-0 w-1 h-full bg-brand-gold" />
@@ -33,7 +33,7 @@ export default function Toaster() {
             
             <button
               onClick={() => removeToast(toast.id)}
-              className="absolute top-4 right-4 text-brand-cream/40 hover:text-brand-cream transition-colors"
+              className="absolute top-4 right-4 text-champagne/40 hover:text-champagne transition-colors"
             >
               <X size={18} />
             </button>

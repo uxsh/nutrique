@@ -75,7 +75,7 @@ export async function sendContactMessage(formData: FormData) {
     if (process.env.RESEND_API_KEY) {
       await resend.emails.send({
         from: 'Nutrique <onboarding@resend.dev>',
-        to: 'nutriqueops@gmail.com',
+        to: 'nutrique.ops@gmail.com',
         subject: `New Inquiry: ${subject || 'General'}`,
         html: `
           <div style="font-family: sans-serif; color: #333; padding: 20px;">

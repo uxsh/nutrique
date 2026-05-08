@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap } from 'lucide-react';
-import { useCartStore } from '@/store/useCartStore';
-import { useToastStore } from '@/store/useToastStore';
+import { useCartStore } from '../../../store/useCartStore';
+import { useToastStore } from '../../../store/useToastStore';
 
 interface ProductDetailClientProps {
   product: any;
@@ -13,8 +13,8 @@ interface ProductDetailClientProps {
 }
 
 export default function ProductDetailClient({ product, related }: ProductDetailClientProps) {
-  const addItem = useCartStore((state) => state.addItem);
-  const addToast = useToastStore((state) => state.addToast);
+  const addItem = useCartStore((state: any) => state.addItem);
+  const addToast = useToastStore((state: any) => state.addToast);
 
   const handleAddToCart = () => {
     addItem({
@@ -128,7 +128,7 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {related.map((item: any) => (
-              <Link key={item.id} href={`/shop/${item.id}`} className="group">
+              <Link key={item.id} href={`/shop/${item.slug || item.id}`} className="group">
                 <div className="relative aspect-square rounded-3xl overflow-hidden bg-charcoal border border-gold-border/10 mb-6 group-hover:border-brand-gold/30 transition-all">
                   <Image 
                     src={item.images?.[0] || '/almonds.png'} 
