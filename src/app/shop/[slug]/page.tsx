@@ -2,6 +2,8 @@ import { supabase } from '@/lib/supabase';
 import { Metadata } from 'next';
 import ProductDetailClient from './ProductDetailClient';
 
+export const runtime = 'edge';
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
