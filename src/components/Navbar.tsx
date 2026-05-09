@@ -40,8 +40,8 @@ export default function Navbar() {
                 alt="Nutrique Logo"
                 width={160}
                 height={40}
-                className="h-10 w-auto object-contain"
-                style={{ width: 'auto' }}
+                className="object-contain"
+                style={{ height: '2.5rem', width: 'auto' }}
                 priority
               />
             </Link>
@@ -59,7 +59,7 @@ export default function Navbar() {
               OUR PHILOSOPHY
             </Link>
             <Link href="/contact" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              HELPDESK
+              CONTACT
             </Link>
           </div>
 
@@ -110,35 +110,35 @@ export default function Navbar() {
             <div className="px-4 pt-2 pb-6 space-y-4 text-center">
               <Link
                 href="/shop/daily-ritual-mix-essentials"
-                className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 DAILY SYSTEM
               </Link>
               <Link
                 href="/shop/trail-mix-custom"
-                className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 TAILORED SYSTEM
               </Link>
               <Link
                 href="/about"
-                className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 OUR PHILOSOPHY
               </Link>
               <Link
                 href="/contact"
-                className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                HELPDESK
+                CONTACT
               </Link>
               <Link
                 href={user ? "/dashboard" : "/login"}
-                className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {user ? 'MY ACCOUNT' : 'LOG IN'}
@@ -149,9 +149,9 @@ export default function Navbar() {
                     supabase.auth.signOut();
                     setIsMenuOpen(false);
                   }}
-                  className="block text-lg font-sans font-medium text-champagne/80 hover:text-brand-gold"
+                  className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 >
-                  SIGN OUT
+                  LOG OUT
                 </button>
               )}
             </div>

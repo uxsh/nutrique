@@ -9,7 +9,10 @@ import { ShoppingBag, Star, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/lib/supabase';
 
+import { useRouter } from 'next/navigation';
+
 function ProductCard({ product }: { product: any }) {
+  const router = useRouter();
   const addItem = useCartStore((state: any) => state.addItem);
   const addToast = useToastStore((state: any) => state.addToast);
   const [isHovered, setIsHovered] = useState(false);
@@ -26,7 +29,10 @@ function ProductCard({ product }: { product: any }) {
       weight: product.weight
     };
     addItem(item);
-    addToast(`${product.name} added to your collection.`, 'success');
+    addToast(`${product.name} added to your collection.`, 'success', {
+      label: 'Go to Checkout',
+      onClick: () => router.push('/cart')
+    });
   };
 
   return (

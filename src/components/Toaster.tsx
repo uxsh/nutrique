@@ -8,7 +8,7 @@ export default function Toaster() {
   const { toasts, removeToast } = useToastStore();
 
   return (
-    <div className="fixed bottom-8 right-8 z-[100] flex flex-col gap-4 pointer-events-none">
+    <div className="fixed bottom-8 right-8 z-[200] flex flex-col gap-4 pointer-events-none">
       <AnimatePresence>
         {toasts.map((toast) => (
           <motion.div
@@ -27,9 +27,22 @@ export default function Toaster() {
               {toast.type === 'info' && <Info className="text-blue-400" size={24} />}
             </div>
             
-            <p className="font-sans font-medium text-sm leading-tight">
-              {toast.message}
-            </p>
+            <div className="flex-grow">
+              <p className="font-sans font-medium text-sm leading-tight">
+                {toast.message}
+              </p>
+              {toast.action && (
+                <button
+                  onClick={() => {
+                    toast.action?.onClick();
+                    removeToast(toast.id);
+                  }}
+                  className="mt-2 text-[10px] font-bold uppercase tracking-widest text-brand-gold hover:text-champagne transition-colors underline decoration-brand-gold/30 underline-offset-4"
+                >
+                  {toast.action.label}
+                </button>
+              )}
+            </div>
             
             <button
               onClick={() => removeToast(toast.id)}

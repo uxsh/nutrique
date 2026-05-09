@@ -2,6 +2,7 @@
 
 import { useCartStore } from '../../../store/useCartStore';
 import { useToastStore } from '../../../store/useToastStore';
+import { useRouter } from 'next/navigation';
 import DailyRitualLayout from './layouts/DailyRitualLayout';
 import TrailMixLayout from './layouts/TrailMixLayout';
 
@@ -11,6 +12,7 @@ interface ProductDetailClientProps {
 }
 
 export default function ProductDetailClient({ product, related }: ProductDetailClientProps) {
+  const router = useRouter();
   const addItem = useCartStore((state: any) => state.addItem);
   const addToast = useToastStore((state: any) => state.addToast);
 
@@ -23,7 +25,10 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
       quantity: 1,
       weight: product.weight
     });
-    addToast(`${product.name} added to your collection.`, 'success');
+    addToast(`${product.name} added to your collection.`, 'success', {
+      label: 'Go to Checkout',
+      onClick: () => router.push('/cart')
+    });
   };
 
   // Determine which layout to use based on the specific launch slugs

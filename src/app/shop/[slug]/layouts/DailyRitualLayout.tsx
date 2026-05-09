@@ -42,7 +42,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
     { name: "Almonds", role: "Healthy fats & vitamin E" },
     { name: "Walnuts", role: "Omega fatty acids" },
     { name: "Cashews", role: "Mineral support & texture" },
-    { name: "Raisins", role: "Natural carbohydrates & sweetener" },
+    { name: "Raisins", role: "Natural carbs & sweeteners" },
     { name: "Dates", role: "High fiber & sustained energy" }
   ];
 
@@ -60,10 +60,10 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             src={product.images?.[0] || '/almonds.png'}
             alt={product.name}
             fill
-            className="object-cover brightness-50"
+            className="object-cover brightness-20"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-transparent to-obsidian" />
+          <div className="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-obsidian/60 to-obsidian/40" />
         </motion.div>
 
         <div className="relative z-10 text-center space-y-8 px-4 max-w-5xl">
@@ -72,11 +72,11 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            <span className="text-brand-gold text-xs font-bold uppercase tracking-[0.5em] mb-4 block">Daily Ritual Mix - Essentials</span>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl tracking-tighter italic mb-2">
-              Daily Discipline
+            <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl tracking-tighter mb-4">
+              Daily Ritual Mix <br /><span className="text-brand-gold italic">Essentials</span>
             </h1>
-            <h2 className="text-xl md:text-2xl font-sans text-gold-dust/60 uppercase tracking-widest">Nutrition Blend</h2>
+
+            <span className="text-champagne text-sm font-semibold uppercase tracking-[0.25em]">Daily Discipline • Nutrition Blend</span>
           </motion.div>
 
           <motion.div
@@ -85,22 +85,22 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             transition={{ delay: 1 }}
             className="flex flex-col items-center space-y-4"
           >
-            <p className="font-sans text-gold-dust/80 text-lg md:text-xl max-w-2xl mx-auto italic leading-relaxed">
-              "Built for daily consistency - a measured blend of premium nuts and dried fruits designed to support sustained energy, nutritional balance, and disciplined wellness routines."
+            <p className="text-champagne/70 font-sans text-lg md:text-xl max-w-2xl mx-auto italic leading-relaxed">
+              {product.description}
             </p>
             <div className="pt-8 flex flex-col items-center space-y-6">
               <button
                 onClick={onAddToCart}
-                className="bg-brand-gold text-obsidian px-12 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
+                className="bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
               >
                 <ShoppingBag size={20} />
-                <span>Add to Collection — ₹{(product.price_paise / 100).toLocaleString('en-IN')}</span>
+                <span>Add to Collection - ₹{(product.price_paise / 100).toLocaleString('en-IN')}</span>
               </button>
-              
+
               <div className="flex items-center space-x-6 text-[10px] text-gold-dust/40 uppercase tracking-[0.2em] font-bold">
-                <span>Free Express Shipment</span>
+                <span>Free Delivery</span>
                 <span className="w-1 h-1 rounded-full bg-gold-dust/20" />
-                <span>Luxury Package</span>
+                <span>Premium Packaging</span>
               </div>
             </div>
           </motion.div>
@@ -142,16 +142,16 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
       <section className="py-32 px-4 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8 order-2 lg:order-1">
-            <span className="text-brand-gold text-xs font-bold uppercase tracking-widest">Foundational Health</span>
+            <span className="text-xs font-bold uppercase tracking-widest">Foundational Health</span>
             <h2 className="font-serif text-5xl font-bold italic text-brand-gold">Why We Built This</h2>
             <div className="space-y-6 text-gold-dust/80 leading-relaxed text-lg font-sans">
               <p>Modern eating habits are inconsistent, reactive, and convenience-driven.</p>
-              <p>Daily Ritual Mix was designed to simplify foundational nutrition into a repeatable daily habit.</p>
-              <p>Instead of extreme diets or temporary health trends, Nutrique focuses on sustainable routines built through consistency.</p>
+              <p><span className="font-semibold text-brand-gold">Daily Ritual Mix - Essentials</span> is designed to simplify foundational nutrition into a repeatable daily habit.</p>
+              <p>Instead of extreme diets or temporary health trends, Nutrique focuses on <span className="italic text-brand-gold">sustainable</span> routines built through consistency.</p>
             </div>
             <div className="pt-6 border-t border-gold-border/10">
               <p className="text-sm italic text-gold-dust/60">
-                "Origin — Carefully sourced premium-grade ingredients selected for freshness, consistency, and nutritional quality."
+                Origin - Carefully sourced premium-grade ingredients selected for freshness, consistency, and nutritional quality.
               </p>
             </div>
           </div>
@@ -236,8 +236,8 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
               "No artificial flavoring",
               "No unnecessary fillers"
             ].map((item, i) => (
-              <div key={i} className="flex items-center space-x-4 p-6 rounded-2xl border border-red-900/20 bg-charcoal/10 group hover:bg-red-900/5 transition-colors">
-                <XCircle size={20} className="text-red-500/50 group-hover:text-red-500 transition-colors" />
+              <div key={i} className="flex items-center space-x-4 p-6 rounded-2xl border border-gold-border/20 bg-charcoal/10 group hover:bg-brand-gold/5 transition-colors">
+                <XCircle size={20} className="text-brand-gold/50 group-hover:text-brand-gold transition-colors" />
                 <span className="text-gold-dust/80 font-sans font-medium uppercase tracking-widest text-xs">{item}</span>
               </div>
             ))}
@@ -282,7 +282,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             "Nutrique has transformed my afternoon slump into a moment of disciplined luxury. The portioning is exactly what I needed to stay on track."
           </p>
           <div className="mt-8 font-sans font-bold uppercase tracking-[0.3em] text-[10px] text-brand-gold">
-            Verified Connoisseur
+            Verified Consumer
           </div>
         </div>
       </section>
@@ -290,10 +290,10 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
       {/* Footer / Related Selections */}
       <section className="bg-charcoal/30 py-32 border-t border-gold-border/10">
         <div className="max-w-7xl mx-auto px-4">
-          <h3 className="font-serif text-3xl mb-12 text-center">Other <span className="italic text-brand-gold">Ritual Essentials</span></h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <h3 className="font-serif text-3xl mb-12 text-center">Recommended <span className="italic text-brand-gold">Selections</span></h3>
+          <div className="flex flex-wrap justify-center gap-12">
             {related.map((item: any) => (
-              <Link key={item.id} href={`/shop/${item.slug || item.id}`} className="group text-center">
+              <Link key={item.id} href={`/shop/${item.slug || item.id}`} className="group text-center w-full md:w-64">
                 <div className="relative aspect-square rounded-full overflow-hidden bg-charcoal border border-gold-border/10 mb-6 group-hover:border-brand-gold/30 transition-all mx-auto max-w-[250px]">
                   <Image
                     src={item.images?.[0] || '/almonds.png'}
@@ -311,7 +311,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
           <div className="mt-20 text-center">
             <Link href="/shop" className="inline-flex items-center text-gold-dust hover:text-brand-gold transition-colors group">
               <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform" />
-              <span className="text-xs font-bold uppercase tracking-widest">Explore All Selections</span>
+              <span className="text-xs font-bold uppercase tracking-widest">Explore All Collection</span>
             </Link>
           </div>
         </div>

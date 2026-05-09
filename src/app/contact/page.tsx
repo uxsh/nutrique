@@ -32,8 +32,8 @@ export default function ContactPage() {
 
             <div className="space-y-8">
               {[
-                { icon: <Mail />, title: "Email", value: "nutrique.ops@gmail.com" },
-                { icon: <Phone />, title: "Phone", value: "+91 90XX-XXX-XXX" },
+                { icon: <Mail />, title: "Email", value: "support@nutrique.live" },
+                { icon: <Phone />, title: "Phone", value: "+91 8910-849-689" },
                 { icon: <InstagramIcon />, title: "Instagram", value: "@nutrique.wellness" },
               ].map((item, i) => (
                 <div key={i} className="flex items-start space-x-6">
