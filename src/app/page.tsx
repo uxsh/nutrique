@@ -107,12 +107,12 @@ export default function Home() {
                 {
                   num: "01",
                   title: "You skip healthy eating on busy days.",
-                  text: "Not because you don't care — but because decisions take energy you don't have."
+                  text: "Not because you don't care, but because decisions take energy you don't have."
                 },
                 {
                   num: "02",
                   title: "You overeat or undereat without realising.",
-                  text: "Without measured portions, intake drifts — daily, silently."
+                  text: "Without measured portions, intake drifts, daily, silently."
                 },
                 {
                   num: "03",
@@ -169,7 +169,7 @@ export default function Home() {
               {
                 num: "01",
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                   </svg>
@@ -181,7 +181,7 @@ export default function Home() {
               {
                 num: "02",
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 6v6l4 2" />
                   </svg>
@@ -193,11 +193,11 @@ export default function Home() {
               {
                 num: "03",
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
-                    <path d="M17 1l4 4-4 4" />
-                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
-                    <path d="M7 23l-4-4 4-4" />
-                    <path d="M21 13v2a4 0 0 1-4 4H3" />
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                    <path d="M21 3v5h-5" />
+                    <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                    <path d="M3 21v-5h5" />
                   </svg>
                 ),
                 title: "Repeat",
@@ -382,7 +382,7 @@ export default function Home() {
               </Link>
 
               <p className="text-center font-sans text-[10px] uppercase tracking-widest text-gold-dust/60">
-                FSSAI Certified · Priority Sourcing · Cancel Anytime
+                Clean Energy • Gut-Friendly• Daily Fuel
               </p>
             </motion.div>
           </div>
@@ -407,7 +407,7 @@ export default function Home() {
             {[
               {
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5z" />
                     <path d="M2 17l10 5 10-5" />
                     <path d="M2 12l10 5 10-5" />
@@ -419,7 +419,7 @@ export default function Home() {
               },
               {
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" />
                     <path d="M8 21h8m-4-4v4" />
                   </svg>
@@ -430,7 +430,7 @@ export default function Home() {
               },
               {
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0" />
                     <path d="M12 8v4l3 3" />
                   </svg>
@@ -441,7 +441,7 @@ export default function Home() {
               },
               {
                 icon: (
-                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 stroke-brand-gold fill-none stroke-[1.2]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                 ),

@@ -31,7 +31,6 @@ function ProductCard({ product }: { product: any }) {
 
   return (
     <motion.div 
-      layout
       className="group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -152,7 +151,7 @@ export default function ShopPage() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-20">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence>
             {products.filter(p => p.id || p.slug).map((product) => (
               <div key={product.id || product.slug} className="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-2rem)] max-w-sm">
                 <ProductCard product={product} />

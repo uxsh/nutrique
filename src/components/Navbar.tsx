@@ -50,13 +50,13 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="/shop" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              SHOP
+              COLLECTION
             </Link>
             <Link href="/about" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
               OUR PHILOSOPHY
             </Link>
             <Link href="/contact" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              CONTACT
+              HELPDESK
             </Link>
           </div>
 
@@ -107,31 +107,31 @@ export default function Navbar() {
             <div className="px-4 pt-2 pb-6 space-y-4">
               <Link
                 href="/shop"
-                className="block text-xl font-serif text-champagne"
+                className="block text-lg font-sans font-medium text-champagne"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Shop
+                COLLECTION
               </Link>
               <Link
                 href="/about"
-                className="block text-xl font-serif text-champagne"
+                className="block text-lg font-sans font-medium text-champagne"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Our Story
+                OUR PHILOSOPHY
               </Link>
               <Link
                 href="/contact"
-                className="block text-xl font-serif text-champagne"
+                className="block text-lg font-sans font-medium text-champagne"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Contact
+                HELPDESK
               </Link>
               <Link
                 href={user ? "/dashboard" : "/login"}
-                className="block text-xl font-serif text-champagne"
+                className="block text-lg font-sans font-medium text-champagne"
                 onClick={() => setIsMenuOpen(false)}
               >
-                {user ? 'My Account' : 'Sign In'}
+                {user ? 'MY ACCOUNT' : 'SIGN IN'}
               </Link>
               {user && (
                 <button
@@ -139,9 +139,9 @@ export default function Navbar() {
                     supabase.auth.signOut();
                     setIsMenuOpen(false);
                   }}
-                  className="block text-xl font-serif text-red-500"
+                  className="block text-lg font-sans font-medium text-red-500"
                 >
-                  Sign Out
+                  SIGN OUT
                 </button>
               )}
             </div>

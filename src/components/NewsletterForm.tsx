@@ -35,7 +35,10 @@ export default function NewsletterForm() {
   return (
     <form onSubmit={handleSubmit} className="flex">
       <input 
+        id="newsletter-email"
+        name="email"
         type="email" 
+        autoComplete="email"
         placeholder="Your email" 
         value={email}
         onChange={(e) => setEmail(e.target.value)}

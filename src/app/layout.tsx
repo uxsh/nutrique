@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "NUTRIQUE | Daily Nutrition. Already Decided.",
   description: "Exquisite nuts and dry fruits for the health-conscious luxury consumer.",
   icons: {
-    icon: "/favicon.jpg",
+    icon: "/favicon_black.png?v=1",
   },
 };
 
