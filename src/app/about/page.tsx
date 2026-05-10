@@ -200,7 +200,7 @@ export default function AboutPage() {
               </div>
 
               <Link
-                href="/shop"
+                href="/shop/daily-ritual-mix-essentials"
                 className="group flex items-center text-champagne font-serif text-xl hover:text-brand-gold transition-colors"
               >
                 Explore Daily System
@@ -231,7 +231,7 @@ export default function AboutPage() {
               </div>
 
               <Link
-                href="/shop"
+                href="/shop/trail-mix-custom"
                 className="group flex items-center text-champagne font-serif text-xl hover:text-soft-gold transition-colors"
               >
                 Build Your Tailored System
@@ -281,16 +281,16 @@ export default function AboutPage() {
 
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link
-                href="/shop"
+                href="/shop/daily-ritual-mix-essentials"
                 className="px-10 py-5 bg-brand-gold text-obsidian font-serif text-xl hover:bg-soft-gold transition-colors rounded-full"
               >
-                Explore Daily System
+                Start Your Daily Ritual
               </Link>
               <Link
-                href="/shop"
+                href="/shop/trail-mix-custom"
                 className="px-10 py-5 border border-brand-gold text-brand-gold font-serif text-xl hover:bg-brand-gold hover:text-obsidian transition-all rounded-full"
               >
-                Explore Tailored System
+                Build Your Custom Blend
               </Link>
             </div>
           </motion.div>

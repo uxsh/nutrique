@@ -37,15 +37,15 @@ export default function Home() {
               Stay consistent, without thinking about it.
             </p>
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
-              <Link
-                href="/shop"
-                className="bg-brand-gold text-obsidian px-8 py-4 rounded-full font-sans font-bold text-center hover:bg-soft-gold transition-all duration-300 transform hover:scale-105 shadow-2xl"
+              <button
+                onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}
+                className="uppercase text-[12px] tracking-[0.25em] bg-brand-gold text-obsidian px-8 py-4 rounded-full font-sans font-bold text-center hover:bg-soft-gold transition-all duration-300 transform hover:scale-105 shadow-2xl cursor-pointer"
               >
                 Start Your 30-Day Nutrition System
-              </Link>
+              </button>
               <Link
                 href="/about"
-                className="border border-gold-border text-champagne px-8 py-4 rounded-full font-sans font-bold text-center hover:bg-gold-dim transition-all duration-300"
+                className="uppercase text-[12px] tracking-[0.25em] border border-gold-border text-champagne px-8 py-4 rounded-full font-sans font-bold text-center hover:bg-gold-dim transition-all duration-300"
               >
                 Why Nutrique?
               </Link>
@@ -289,6 +289,7 @@ export default function Home() {
 
       {/* The Collection */}
       <motion.section
+        id="collection"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -316,33 +317,13 @@ export default function Home() {
           </motion.h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-24 items-center">
-            {/* Product Image */}
+            {/* Product Details */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="lg:col-span-7 relative group"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[40px] border border-gold-border/20 shadow-2xl">
-                <Image
-                  src="/almonds.png"
-                  alt="Daily Foundation Adult Pack"
-                  fill
-                  className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 to-transparent" />
-              </div>
-            </motion.div>
-
-            {/* Product Details */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-5 space-y-10"
+              className="lg:col-span-5 space-y-10 order-2 lg:order-1"
             >
               <div>
                 <h2 className="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
@@ -375,7 +356,7 @@ export default function Home() {
 
               <Link
                 href="/shop/daily-ritual-mix-essentials"
-                className="inline-flex items-center justify-center w-full bg-brand-gold text-obsidian py-6 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-xl group"
+                className="uppercase text-[12px] tracking-[0.25em] inline-flex items-center justify-center w-full bg-brand-gold text-obsidian py-6 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-xl group"
               >
                 Begin Your System
                 <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" />
@@ -384,6 +365,151 @@ export default function Home() {
               <p className="text-center font-sans text-[10px] uppercase tracking-widest text-gold-dust/60">
                 Clean Energy • Gut-Friendly• Daily Fuel
               </p>
+            </motion.div>
+
+            {/* Product Image */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:col-span-7 relative group order-1 lg:order-2"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[40px] border border-gold-border/20 shadow-2xl">
+                <Image
+                  src="/almonds.png"
+                  alt="Daily Foundation Adult Pack"
+                  fill
+                  className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 to-transparent" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* SKU 2: Tailored Systems */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="py-32 bg-charcoal/20 border-t border-gold-border/10"
+        id="tailored-systems"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-[10px] font-sans font-light tracking-[0.4em] uppercase text-brand-gold mb-16 flex items-center gap-4 before:content-[''] before:w-6 before:h-[1px] before:bg-brand-gold"
+          >
+            Personalized Precision
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-24 items-start">
+            {/* Title & Description */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:col-span-6 order-1"
+            >
+              <div>
+                <span className="uppercase text-[15px] tracking-[0.25em] font-accent text-brand-gold italic text-2xl mb-4 block">
+                  Tailored Systems
+                </span>
+                <h2 className="font-serif text-5xl md:text-7xl font-bold text-champagne mb-8 leading-tight">
+                  Build a nutritional system <br />
+                  <span className="text-brand-gold font-accent italic lowercase">around your routine.</span>
+                </h2>
+                <div className="space-y-6 max-w-xl">
+                  <p className="font-sans text-xl text-champagne/90 leading-relaxed font-light">
+                    Personalized nutritional blends configured around your routine.
+                  </p>
+                  <p className="font-sans text-lg text-gold-dust/80 leading-relaxed italic">
+                    "A flexible wellness system designed for people who prefer nutritional control without sacrificing consistency."
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Product Visual - Moved to Order 2 on Mobile */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:col-span-6 relative order-2 lg:row-span-2 lg:sticky lg:top-32"
+            >
+              <div className="relative aspect-[16/9] md:aspect-[16/9] overflow-hidden rounded-[48px] border border-gold-border/20 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] group">
+                <Image
+                  src="/tailored-systems.png"
+                  alt="Tailored Systems™ Configuration"
+                  fill
+                  className="object-cover transition-transform duration-[2s] group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
+
+                {/* Floating Meta Card */}
+                <motion.div
+                  initial={{ y: 40, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.5, duration: 0.8 }}
+                  className="absolute bottom-10 left-10 right-10 p-8 bg-black/60 border border-white/10 rounded-3xl"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-[0.3em] text-brand-gold mb-3">System Philosophy</p>
+                  <p className="font-serif text-2xl text-champagne leading-tight">
+                    Choose the ingredients that align with your <span className="font-accent italic text-brand-gold">lifestyle.</span>
+                  </p>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Specs & CTA - Order 3 on Mobile */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="lg:col-span-6 space-y-12 order-3"
+            >
+              <div className="space-y-8">
+                <p className="font-sans text-sm tracking-wider text-brand-gold uppercase font-bold border-b border-brand-gold/20 pb-4">
+                  Configuration Specs
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+                  {[
+                    "Choose up to 5 ingredients",
+                    "Minimum 3 ingredient configuration",
+                    "Balanced composition controls",
+                    "Delivered in freshness-sealed ritual jars",
+                    "Measured & portioned",
+                    "Prepared for daily use"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 group">
+                      <div className="w-2 h-2 rounded-full bg-brand-gold/40 group-hover:bg-brand-gold transition-colors shadow-[0_0_8px_rgba(212,175,55,0.3)]" />
+                      <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-dust group-hover:text-champagne transition-colors">
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <Link
+                  href="/shop/trail-mix-custom"
+                  className="uppercase text-[12px] tracking-[0.25em] inline-flex items-center justify-center bg-brand-gold text-obsidian px-10 py-6 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-2xl group w-full md:w-auto"
+                >
+                  Design Your System
+                  <ArrowRight className="ml-3 group-hover:translate-x-2 transition-transform" />
+                </Link>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -632,7 +758,7 @@ export default function Home() {
           </p>
           <Link
             href="/shop"
-            className="inline-block bg-brand-gold text-obsidian px-12 py-5 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-xl"
+            className="uppercase text-[12px] tracking-[0.25em] inline-block bg-brand-gold text-obsidian px-12 py-5 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-xl"
           >
             Stay Consistent
           </Link>

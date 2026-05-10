@@ -73,7 +73,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             transition={{ delay: 0.5 }}
           >
             <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl tracking-tighter mb-4">
-              Daily Ritual Mix <br /><span className="text-brand-gold italic">Essentials</span>
+              Daily Ritual Mix <br /><span className="text-brand-gold">Essentials</span>
             </h1>
 
             <span className="text-champagne text-sm font-semibold uppercase tracking-[0.25em]">Daily Discipline • Nutrition Blend</span>
@@ -91,7 +91,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             <div className="pt-8 flex flex-col items-center space-y-6">
               <button
                 onClick={onAddToCart}
-                className="bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
+                className="uppercase text-[12px] tracking-[0.25em] bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
               >
                 <ShoppingBag size={20} />
                 <span>Add to Collection - ₹{(product.price_paise / 100).toLocaleString('en-IN')}</span>

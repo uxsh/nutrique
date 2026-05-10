@@ -106,7 +106,7 @@ export default function AuthPage() {
         {/* Right Side: Form */}
         <div className="p-8 md:p-16 flex flex-col justify-center">
           <div className="max-w-md mx-auto w-full">
-            <h3 className="font-serif text-4xl font-bold text-champagne mb-2">
+            <h3 className="font-serif text-4xl text-champagne mb-2">
               {isLogin ? 'Welcome Back' : 'Create Account'}
             </h3>
             <p className="text-gold-dust font-sans mb-10">

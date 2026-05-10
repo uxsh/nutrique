@@ -24,7 +24,7 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           <div>
-            <h1 className="font-serif text-5xl font-bold text-champagne mb-8">Get in Touch</h1>
+            <h1 className="font-serif text-5xl text-champagne mb-8">Get in Touch</h1>
             <p className="font-sans text-gold-dust text-lg mb-12 leading-relaxed">
               Have questions about our sourcing or need assistance with an order?
               Our team is here to help.
@@ -55,7 +55,7 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-4">
-              <h2 className="text-3xl font-serif font-bold text-champagne">Instant Support</h2>
+              <h2 className="text-3xl font-serif text-champagne">Instant Support</h2>
               <p className="text-gold-dust/70 font-sans text-lg max-w-md mx-auto">
                 For the fastest assistance, join our WhatsApp community. Our team is active and ready to help you directly.
               </p>

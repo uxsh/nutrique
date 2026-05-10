@@ -27,9 +27,9 @@ export default function Footer() {
           <div>
             <h3 className="font-sans font-bold text-lg mb-6 uppercase tracking-wider text-brand-gold">Quick Links</h3>
             <ul className="space-y-4">
-              <li><Link href="/shop" className="text-champagne/80 hover:text-brand-gold transition-colors font-sans">Collection</Link></li>
+              <li><Link href="/shop" className="text-champagne/80 hover:text-brand-gold transition-colors font-sans">Collections</Link></li>
               <li><Link href="/about" className="text-champagne/80 hover:text-brand-gold transition-colors font-sans">About Us</Link></li>
-              <li><Link href="/contact" className="text-champagne/80 hover:text-brand-gold transition-colors font-sans">Helpdesk</Link></li>
+              <li><Link href="/contact" className="text-champagne/80 hover:text-brand-gold transition-colors font-sans">Contact Us</Link></li>
             </ul>
           </div>
 
