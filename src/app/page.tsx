@@ -503,7 +503,7 @@ export default function Home() {
 
               <div className="pt-4">
                 <Link
-                  href="/shop/trail-mix-custom"
+                  href="/shop/tailored-mix-configure"
                   className="uppercase text-[12px] tracking-[0.25em] inline-flex items-center justify-center bg-brand-gold text-obsidian px-10 py-6 rounded-full font-sans font-bold text-lg hover:bg-soft-gold transition-all duration-300 shadow-2xl group w-full md:w-auto"
                 >
                   Design Your System

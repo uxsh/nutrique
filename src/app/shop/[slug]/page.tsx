@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import ProductDetailClient from './ProductDetailClient';
 
-export const runtime = 'edge';
+//export const runtime = 'edge';
 
 interface Props {
   params: Promise<{ slug: string }>;

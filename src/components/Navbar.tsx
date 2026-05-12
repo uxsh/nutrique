@@ -50,10 +50,10 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="/shop/daily-ritual-mix-essentials" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              DAILY SYSTEM
+              DAILY MIX
             </Link>
-            <Link href="/shop/trail-mix-custom" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
-              TAILORED SYSTEM
+            <Link href="/shop/tailored-mix-configure" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
+              TAILORED MIX
             </Link>
             <Link href="/about" className="text-champagne/80 hover:text-brand-gold font-sans font-medium transition-colors">
               OUR PHILOSOPHY
@@ -113,14 +113,14 @@ export default function Navbar() {
                 className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                DAILY SYSTEM
+                DAILY MIX
               </Link>
               <Link
-                href="/shop/trail-mix-custom"
+                href="/shop/tailored-mix-configure"
                 className="block text-sm font-sans font-medium text-champagne/80 hover:text-brand-gold transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                TAILORED SYSTEM
+                TAILORED MIX
               </Link>
               <Link
                 href="/about"

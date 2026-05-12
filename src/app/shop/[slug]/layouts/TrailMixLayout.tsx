@@ -47,7 +47,7 @@ export default function TrailMixLayout({ product, related, onAddToCart }: Layout
             transition={{ delay: 0.5 }}
           >
             <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl tracking-tighter mb-4">
-              Trail Mix <br /><span className="text-brand-gold">Custom</span>
+              Tailored Mix <br /><span className="text-brand-gold">Configure</span>
             </h1>
             <span className="text-champagne text-sm font-semibold uppercase tracking-[0.25em]">Personalized • Precision • Performance</span>
           </motion.div>

@@ -32,7 +32,7 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
   };
 
   // Determine which layout to use based on the specific launch slugs
-  const isTrailMix = product.slug === 'trail-mix-custom';
+  const isTrailMix = product.slug === 'tailored-mix-configure';
 
   if (isTrailMix) {
     return (

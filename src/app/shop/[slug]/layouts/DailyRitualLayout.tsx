@@ -98,7 +98,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
               </button>
 
               <div className="flex items-center space-x-6 text-[10px] text-gold-dust/40 uppercase tracking-[0.2em] font-bold">
-                <span>Free Delivery</span>
+                <span>Clean Energy • Gut-Friendly• Daily Fuel</span>
                 <span className="w-1 h-1 rounded-full bg-gold-dust/20" />
                 <span>Premium Packaging</span>
               </div>
@@ -195,7 +195,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
               </div>
               <h3 className="font-serif text-3xl italic">Suggested Daily Ritual</h3>
             </div>
-            <p className="text-gold-dust/80 font-bold">Consume 1 pouch daily:</p>
+            <p className="text-gold-dust/80 font-bold">Consume 1 pouch daily anytime:</p>
             <div className="space-y-6">
               {[
                 { time: "Morning", context: "With breakfast" },

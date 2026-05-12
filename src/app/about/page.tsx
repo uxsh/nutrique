@@ -231,7 +231,7 @@ export default function AboutPage() {
               </div>
 
               <Link
-                href="/shop/trail-mix-custom"
+                href="/shop/tailored-mix-configure"
                 className="group flex items-center text-champagne font-serif text-xl hover:text-soft-gold transition-colors"
               >
                 Build Your Tailored System
@@ -287,7 +287,7 @@ export default function AboutPage() {
                 Start Your Daily Ritual
               </Link>
               <Link
-                href="/shop/trail-mix-custom"
+                href="/shop/tailored-mix-configure"
                 className="px-10 py-5 border border-brand-gold text-brand-gold font-serif text-xl hover:bg-brand-gold hover:text-obsidian transition-all rounded-full"
               >
                 Build Your Custom Blend
