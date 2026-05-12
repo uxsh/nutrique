@@ -49,10 +49,18 @@ export default {
           }),
         });
 
+        if (!razorpayResponse.ok) {
+          const errorText = await razorpayResponse.text();
+          return new Response(JSON.stringify({ error: 'Failed to create Razorpay order', details: errorText }), {
+            status: 502,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+          });
+        }
+
         const orderData = await razorpayResponse.json() as { id: string };
 
         // Save order to Supabase immediately as 'pending'
-        await fetch(`${env.SUPABASE_URL}/rest/v1/orders`, {
+        const supabaseRes = await fetch(`${env.SUPABASE_URL}/rest/v1/orders`, {
           method: 'POST',
           headers: {
             'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
@@ -71,6 +79,10 @@ export default {
           }),
         });
 
+        if (!supabaseRes.ok) {
+          console.error('Supabase order insert failed:', await supabaseRes.text());
+        }
+
         return new Response(JSON.stringify(orderData), { 
           headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
         });
@@ -80,12 +92,14 @@ export default {
         const signature = request.headers.get('x-razorpay-signature');
         const body = await request.text();
 
-        // Verify Signature (Simple HMAC check)
-        // Note: SubtleCrypto is needed for secure verification in Workers
-        const isValid = await verifySignature(body, signature || '', env.RAZORPAY_WEBHOOK_SECRET);
+        if (!signature) {
+          return new Response('Missing signature header', { status: 400, headers: corsHeaders });
+        }
+
+        const isValid = await verifySignature(body, signature, env.RAZORPAY_WEBHOOK_SECRET);
 
         if (!isValid) {
-          return new Response('Invalid signature', { status: 400 });
+          return new Response('Invalid signature', { status: 400, headers: corsHeaders });
         }
 
         const payload = JSON.parse(body);
@@ -95,7 +109,6 @@ export default {
           const orderId = payment.entity.order_id;
           const paymentId = payment.entity.id;
 
-          // Update Supabase using Service Role Key
           await fetch(`${env.SUPABASE_URL}/rest/v1/orders?razorpay_order_id=eq.${orderId}`, {
             method: 'PATCH',
             headers: {
@@ -107,6 +120,23 @@ export default {
             body: JSON.stringify({
               status: 'paid',
               razorpay_payment_id: paymentId,
+            }),
+          });
+        }
+
+        if (event === 'payment.failed') {
+          const orderId = payment.entity.order_id;
+
+          await fetch(`${env.SUPABASE_URL}/rest/v1/orders?razorpay_order_id=eq.${orderId}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
+              'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal',
+            },
+            body: JSON.stringify({
+              status: 'failed',
             }),
           });
         }
@@ -134,8 +164,9 @@ async function verifySignature(body: string, signature: string, secret: string):
     ['verify']
   );
   
-  const sigHex = signature;
-  const sigBytes = new Uint8Array(sigHex.match(/.{1,2}/g)!.map(byte => parseInt(byte, 16)));
+  const hexPairs = signature.match(/.{1,2}/g);
+  if (!hexPairs) return false;
+  const sigBytes = new Uint8Array(hexPairs.map(byte => parseInt(byte, 16)));
   
   return await crypto.subtle.verify(
     'HMAC',

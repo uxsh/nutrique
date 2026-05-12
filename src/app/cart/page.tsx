@@ -40,6 +40,7 @@ export default function CartPage() {
     try {
       const response = await fetch('https://nutrique-backend.frayquaza.workers.dev/create-order', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount: totalPrice,
           customer: user ? {
@@ -47,7 +48,7 @@ export default function CartPage() {
             email: user.email,
             name: user.user_metadata?.full_name
           } : guestInfo,
-          items: items.map(i => ({ id: i.id, name: i.name, quantity: i.quantity, price: i.price_paise }))
+          items: items.map(i => ({ id: i.id, name: i.name, quantity: i.quantity, price: i.price_paise, is_subscription: i.is_subscription || false }))
         }),
       }).catch(() => null);
 
@@ -55,8 +56,7 @@ export default function CartPage() {
         const order = await response.json();
         setRazorpayOrder(order);
       } else {
-        // Fallback for demo/dev
-        setRazorpayOrder({ id: 'order_mock_' + Math.random().toString(36).substr(2, 9) });
+        addToast('Failed to create order. Please try again.', 'error');
       }
     } catch (error) {
       console.error('Checkout error:', error);
@@ -105,7 +105,7 @@ export default function CartPage() {
         <div className="mb-12">
           <Link href="/shop" className="flex items-center text-gold-dust/60 hover:text-brand-gold transition-colors group">
             <ArrowLeft className="mr-2 group-hover:-translate-x-1 transition-transform" size={20} />
-            <span className="font-sans font-medium">Continue Shopping</span>
+            <span className="font-sans font-medium">Back to Collections</span>
           </Link>
           <h1 className="font-serif text-5xl text-champagne mt-6">Your Cart</h1>
         </div>
@@ -133,8 +133,13 @@ export default function CartPage() {
                   <div className="flex-grow space-y-1 text-center sm:text-left">
                     <h3 className="font-serif text-2xl text-champagne">{item.name}</h3>
                     <p className="text-gold-dust font-sans">{item.weight}</p>
+                    {item.is_subscription && (
+                      <span className="inline-block bg-brand-gold/15 text-brand-gold text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-brand-gold/20">
+                        Subscription
+                      </span>
+                    )}
                     <p className="text-xl font-bold text-brand-gold mt-2">
-                      ₹{(item.price_paise / 100).toLocaleString('en-IN')}
+                      ₹{(item.price_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </p>
                   </div>
                   <div className="flex items-center space-x-4 bg-obsidian rounded-full px-4 py-2 border border-gold-border/20">

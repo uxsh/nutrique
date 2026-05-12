@@ -8,6 +8,7 @@ export interface CartItem {
   image: string;
   quantity: number;
   weight?: string;
+  is_subscription?: boolean;
 }
 
 interface CartState {

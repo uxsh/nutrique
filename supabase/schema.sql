@@ -11,9 +11,11 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 CREATE TABLE IF NOT EXISTS public.products (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     name TEXT NOT NULL,
+    slug TEXT UNIQUE, -- URL-friendly identifier
     description TEXT,
     weight TEXT, -- e.g., "500g", "1kg"
     price_paise INTEGER NOT NULL, -- Price in smallest currency unit (Paise/Cents)
+    subscription_discount_pct INTEGER DEFAULT 0, -- Discount percentage for subscriptions (e.g., 10 = 10% off)
     images TEXT[] DEFAULT '{}', -- Array of image URLs
     stock_status TEXT DEFAULT 'in_stock', -- 'in_stock', 'out_of_stock'
     category TEXT,
@@ -29,6 +31,8 @@ CREATE TABLE IF NOT EXISTS public.orders (
     status TEXT DEFAULT 'pending', -- 'pending', 'paid', 'failed'
     amount_paise INTEGER NOT NULL,
     items JSONB DEFAULT '[]', -- Array of items: {product_id, name, quantity, price_paise}
+    customer_email TEXT,
+    customer_name TEXT,
     shipping_address JSONB,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
 );
@@ -51,6 +55,8 @@ CREATE POLICY "Anyone can view products" ON public.products
 -- Orders: Users can view their own orders
 CREATE POLICY "Users can view their own orders" ON public.orders
     FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Guest users can view their orders" ON public.orders
+    FOR SELECT USING (user_id IS NULL);
 
 -- Profile Trigger for new users
 CREATE OR REPLACE FUNCTION public.handle_new_user()

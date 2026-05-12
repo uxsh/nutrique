@@ -3,17 +3,32 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap, ChevronDown, CheckCircle2, XCircle, Clock, Package, HelpCircle } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap, ChevronDown, CheckCircle2, XCircle, Clock, Package, HelpCircle, Minus, Plus, Truck, Calendar } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface LayoutProps {
   product: any;
   related: any[];
-  onAddToCart: () => void;
+  onAddToCart: (quantity: number, isSubscription: boolean) => void;
 }
 
 export default function DailyRitualLayout({ product, related, onAddToCart }: LayoutProps) {
+  const router = useRouter();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [quantity, setQuantity] = useState(1);
+  const [isSubscription, setIsSubscription] = useState(true);
+  const [isAdded, setIsAdded] = useState(false);
+
+  // Reset "Go to Checkout" button when options change
+  useEffect(() => {
+    setIsAdded(false);
+  }, [isSubscription]);
+
+  const discountPct = product.subscription_discount_pct || 0;
+  const basePrice = product.price_paise;
+  const discountedPrice = Math.round(basePrice * (1 - discountPct / 100));
+  const displayPrice = isSubscription ? discountedPrice : basePrice;
 
   const faqData = [
     {
@@ -90,17 +105,21 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             </p>
             <div className="pt-8 flex flex-col items-center space-y-6">
               <button
-                onClick={onAddToCart}
+                onClick={() => {
+                  document.getElementById('buy-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="uppercase text-[12px] tracking-[0.25em] bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
               >
                 <ShoppingBag size={20} />
-                <span>Add to Collection - ₹{(product.price_paise / 100).toLocaleString('en-IN')}</span>
+                <span>Add to Collection</span>
               </button>
 
               <div className="flex items-center space-x-6 text-[10px] text-gold-dust/40 uppercase tracking-[0.2em] font-bold">
-                <span>Clean Energy • Gut-Friendly• Daily Fuel</span>
+                <span>Clean Energy</span>
                 <span className="w-1 h-1 rounded-full bg-gold-dust/20" />
-                <span>Premium Packaging</span>
+                <span>Gut-Friendly</span>
+                <span className="w-1 h-1 rounded-full bg-gold-dust/20" />
+                <span>Daily Fuel</span>
               </div>
             </div>
           </motion.div>
@@ -115,7 +134,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
         </motion.div>
       </section>
 
-      {/* Functional Markers (Adventure Stats) */}
+      {/* Functional Markers */}
       <section className="py-20 border-y border-gold-border/10 bg-charcoal/20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -162,6 +181,147 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
               fill
               className="object-cover"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Buy Section */}
+      <section id="buy-section" className="py-32 bg-charcoal/40 border-y border-gold-border/10 relative overflow-hidden">
+        {/* Background Accents */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
+
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+            {/* Left Column: Product Info & Options */}
+            <div className="lg:col-span-7 space-y-12">
+              {/* Product Info */}
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-4 block">Product</span>
+                <div className="p-6 rounded-3xl border border-brand-gold bg-brand-gold/10 shadow-[0_0_30px_rgba(212,175,55,0.15)]">
+                  <h4 className="font-serif text-xl text-brand-gold mb-1">{product.name}</h4>
+                  <p className="text-gold-dust/40 text-xs uppercase tracking-widest">{product.weight}</p>
+                </div>
+              </div>
+
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-6 block">Order Options</span>
+                <div className="space-y-4">
+                  {/* Subscription Toggle */}
+                  <button
+                    onClick={() => setIsSubscription(true)}
+                    className={`w-full p-6 rounded-3xl border transition-all flex items-center justify-between group ${isSubscription
+                      ? 'border-brand-gold bg-brand-gold/5'
+                      : 'border-gold-border/10 bg-obsidian/20 opacity-60 hover:opacity-100'
+                      }`}
+                  >
+                    <div className="flex items-center space-x-4 text-left">
+                      <div className={`p-3 rounded-2xl transition-colors ${isSubscription ? 'bg-brand-gold text-obsidian' : 'bg-charcoal text-gold-dust'}`}>
+                        <Calendar size={20} />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-champagne uppercase tracking-widest text-sm">Subscribe & Save</h5>
+                        <p className="text-gold-dust/40 text-xs">Delivered every 30 days • Cancel anytime{discountPct > 0 ? ` • ${discountPct}% off` : ''}</p>
+                      </div>
+                    </div>
+                    {isSubscription && <CheckCircle2 className="text-brand-gold" size={24} />}
+                  </button>
+
+                  <button
+                    onClick={() => setIsSubscription(false)}
+                    className={`w-full p-6 rounded-3xl border transition-all flex items-center justify-between group ${!isSubscription
+                      ? 'border-brand-gold bg-brand-gold/5'
+                      : 'border-gold-border/10 bg-obsidian/20 opacity-60 hover:opacity-100'
+                      }`}
+                  >
+                    <div className="flex items-center space-x-4 text-left">
+                      <div className={`p-3 rounded-2xl transition-colors ${!isSubscription ? 'bg-brand-gold text-obsidian' : 'bg-charcoal text-gold-dust'}`}>
+                        <Package size={20} />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-champagne uppercase tracking-widest text-sm">One-time Purchase</h5>
+                        <p className="text-gold-dust/40 text-xs">Single delivery • Standard pricing</p>
+                      </div>
+                    </div>
+                    {!isSubscription && <CheckCircle2 className="text-brand-gold" size={24} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Pricing & Checkout */}
+            <div className="lg:col-span-5">
+              <div className="bg-obsidian/60 backdrop-blur-xl border border-gold-border/20 rounded-[3rem] p-10 lg:p-12 sticky top-32 shadow-2xl">
+                <div className="space-y-8">
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-gold/60">Total Value</span>
+                      <div className="flex items-baseline space-x-2">
+                        <h3 className="font-serif text-5xl text-champagne">
+                          ₹{((displayPrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                        </h3>
+                        {isSubscription && discountPct > 0 && (
+                          <span className="text-gold-dust/40 line-through text-lg">
+                            ₹{((basePrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-end">
+                      <div className="flex items-center bg-charcoal/50 rounded-full border border-gold-border/10 p-1">
+                        <button
+                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                          className="p-2 hover:text-brand-gold transition-colors"
+                        >
+                          <Minus size={16} />
+                        </button>
+                        <span className="w-10 text-center font-bold text-champagne">{quantity}</span>
+                        <button
+                          onClick={() => setQuantity(quantity + 1)}
+                          className="p-2 hover:text-brand-gold transition-colors"
+                        >
+                          <Plus size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 pt-8 border-t border-gold-border/10">
+                    <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
+                      <Truck size={16} className="text-brand-gold" />
+                      <span>Complimentary Premium Shipping</span>
+                    </div>
+                    <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
+                      <Shield size={16} className="text-brand-gold" />
+                      <span>Secure Encrypted Checkout</span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      if (isAdded) {
+                        router.push('/cart');
+                      } else {
+                        onAddToCart(quantity, isSubscription);
+                        setIsAdded(true);
+                      }
+                    }}
+                    className={`w-full uppercase text-[12px] tracking-[0.3em] py-6 rounded-full font-bold text-lg hover:scale-[1.02] transition-all flex items-center justify-center space-x-3 shadow-[0_20px_40px_rgba(212,175,55,0.2)] ${isAdded
+                      ? 'bg-white text-obsidian border border-brand-gold'
+                      : 'bg-brand-gold text-obsidian hover:bg-white'
+                      }`}
+                  >
+                    <ShoppingBag size={20} />
+                    <span>{isAdded ? 'Go to Checkout' : 'Commit to the Ritual'}</span>
+                  </button>
+
+                  <p className="text-[10px] text-center text-gold-dust/40 uppercase tracking-widest leading-loose">
+                    Next shipment scheduled for arrival <br /> within 48-72 hours of confirmation.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -303,7 +463,7 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
                   />
                 </div>
                 <h4 className="font-serif text-xl font-bold text-champagne group-hover:text-brand-gold transition-colors">{item.name}</h4>
-                <p className="text-brand-gold font-bold mt-1 text-sm">₹{(item.price_paise / 100).toLocaleString('en-IN')}</p>
+                <p className="text-brand-gold font-bold mt-1 text-sm">₹{(item.price_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
               </Link>
             ))}
           </div>

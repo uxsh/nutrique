@@ -70,7 +70,7 @@ function OrderSuccessContent() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-xs text-gold-dust uppercase tracking-widest font-bold">Total Amount</span>
-                <span className="text-xl font-bold text-brand-gold">₹{(order?.amount_paise / 100).toLocaleString('en-IN')}</span>
+                <span className="text-xl font-bold text-brand-gold">₹{order?.amount_paise ? (order.amount_paise / 100).toLocaleString('en-IN') : '—'}</span>
               </div>
             </div>
 

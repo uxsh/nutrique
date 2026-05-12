@@ -8,7 +8,7 @@ import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap, ChevronDown, CheckCirc
 interface LayoutProps {
   product: any;
   related: any[];
-  onAddToCart: () => void;
+  onAddToCart: (quantity: number, isSubscription: boolean) => void;
 }
 
 export default function TrailMixLayout({ product, related, onAddToCart }: LayoutProps) {
@@ -63,11 +63,11 @@ export default function TrailMixLayout({ product, related, onAddToCart }: Layout
             </p>
             <div className="pt-8 flex flex-col items-center space-y-6">
               <button
-                onClick={onAddToCart}
+                onClick={() => onAddToCart(1, false)}
                 className="uppercase text-[12px] tracking-[0.25em] bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
               >
                 <ShoppingBag size={20} />
-                <span>Configure Blend — ₹{(product.price_paise / 100).toLocaleString('en-IN')}</span>
+                <span>Configure Blend — ₹{(product.price_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
               </button>
 
               <div className="flex items-center space-x-6 text-[10px] text-gold-dust/40 uppercase tracking-[0.2em] font-bold">
@@ -269,7 +269,7 @@ export default function TrailMixLayout({ product, related, onAddToCart }: Layout
                   />
                 </div>
                 <h4 className="font-serif text-xl font-bold text-champagne group-hover:text-brand-gold transition-colors">{item.name}</h4>
-                <p className="text-brand-gold font-bold mt-1 text-sm">₹{(item.price_paise / 100).toLocaleString('en-IN')}</p>
+                <p className="text-brand-gold font-bold mt-1 text-sm">₹{(item.price_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
               </Link>
             ))}
           </div>

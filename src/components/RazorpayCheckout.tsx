@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 declare global {
   interface Window {
@@ -26,21 +26,28 @@ interface RazorpayOptions {
   };
 }
 
-export default function RazorpayCheckout({ 
-  onSuccess, 
-  amount_paise, 
+export default function RazorpayCheckout({
+  onSuccess,
+  amount_paise,
   order_id,
   userDetails
-}: { 
-  onSuccess: (response: any) => void; 
+}: {
+  onSuccess: (response: any) => void;
   amount_paise: number;
   order_id: string;
   userDetails?: { name: string; email: string };
 }) {
+  const [isReady, setIsReady] = useState(false);
+
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.Razorpay) {
+      setIsReady(true);
+      return;
+    }
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     script.async = true;
+    script.onload = () => setIsReady(true);
     document.body.appendChild(script);
 
     return () => {
@@ -65,7 +72,7 @@ export default function RazorpayCheckout({
         contact: '',
       },
       theme: {
-        color: '#D4AF37',
+        color: '#B8986A',
       },
     };
 
@@ -76,9 +83,10 @@ export default function RazorpayCheckout({
   return (
     <button
       onClick={openCheckout}
-      className="w-full bg-brand-gold text-obsidian py-4 rounded-xl font-sans font-bold text-lg hover:bg-soft-gold transition-all"
+      disabled={!isReady}
+      className="w-full bg-brand-gold text-obsidian py-4 rounded-xl font-sans font-bold text-lg hover:bg-soft-gold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
     >
-      Proceed to Secure Payment
+      {isReady ? 'Proceed to Secure Payment' : 'Loading Payment Gateway...'}
     </button>
   );
 }

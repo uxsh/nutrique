@@ -16,14 +16,20 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
   const addItem = useCartStore((state: any) => state.addItem);
   const addToast = useToastStore((state: any) => state.addToast);
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (quantity: number = 1, isSubscription: boolean = false) => {
+    const discountPct = product.subscription_discount_pct || 0;
+    const finalPrice = isSubscription
+      ? Math.round(product.price_paise * (1 - discountPct / 100))
+      : product.price_paise;
+
     addItem({
-      id: product.id,
+      id: isSubscription ? `${product.id}-sub` : product.id,
       name: product.name,
-      price_paise: product.price_paise,
+      price_paise: finalPrice,
       image: product.images?.[0] || '/almonds.png',
-      quantity: 1,
-      weight: product.weight
+      quantity: quantity,
+      weight: product.weight,
+      is_subscription: isSubscription,
     });
     addToast(`${product.name} added to your collection.`, 'success', {
       label: 'Go to Checkout',
@@ -53,3 +59,4 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
     />
   );
 }
+

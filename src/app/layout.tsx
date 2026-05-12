@@ -21,7 +21,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "NUTRIQUE | Daily Nutrition. Already Decided.",
+  title: "Nutrique | Daily Nutrition, Pre-Designed",
   description: "Exquisite nuts and dry fruits for the health-conscious luxury consumer.",
   icons: {
     icon: "/favicon_black.png?v=1",

@@ -54,6 +54,14 @@ export default function Dashboard() {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === 'true') {
+      addToast('Payment successful! Your order has been placed.', 'success');
+      window.history.replaceState({}, '', '/dashboard');
+    }
+  }, [addToast]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     addToast('Logged out successfully.', 'info');
