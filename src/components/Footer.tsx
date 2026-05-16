@@ -52,9 +52,9 @@ export default function Footer() {
         <div className="border-t border-champagne/5 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-champagne/20 uppercase tracking-widest font-bold">
           <p>© {new Date().getFullYear()} Nutrique. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="https://instagram.com/nutrique.wellness" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">Instagram</a>
-            <a href="https://linkedin.com/in/placeholder" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">LinkedIn</a>
-            <a href="https://wa.me/placeholder" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">WhatsApp</a>
+            <a href="https://instagram.com/nutriquehq" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">Instagram</a>
+            <a href="https://linkedin.com/in/nutriquehq" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">LinkedIn</a>
+            <a href="https://chat.whatsapp.com/LrFBRrfpNfJ5zdFryyNNp0" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">WhatsApp</a>
           </div>
         </div>
       </div>

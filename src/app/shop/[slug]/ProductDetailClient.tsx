@@ -16,20 +16,31 @@ export default function ProductDetailClient({ product, related }: ProductDetailC
   const addItem = useCartStore((state: any) => state.addItem);
   const addToast = useToastStore((state: any) => state.addToast);
 
-  const handleAddToCart = (quantity: number = 1, isSubscription: boolean = false) => {
-    const discountPct = product.subscription_discount_pct || 0;
-    const finalPrice = isSubscription
-      ? Math.round(product.price_paise * (1 - discountPct / 100))
-      : product.price_paise;
+  const handleAddToCart = (quantity: number = 1, isSubscription: boolean = false, customData?: any) => {
+    let finalPrice = customData?.price_paise;
+    if (finalPrice === undefined) {
+      const discountPct = product.subscription_discount_pct || 0;
+      finalPrice = isSubscription
+        ? Math.round(product.price_paise * (1 - discountPct / 100))
+        : product.price_paise;
+    }
+
+    const weight = customData?.weight || product.weight;
+    
+    // For custom products, we use a unique ID so they don't stack incorrectly
+    const isCustom = !!customData?.ingredients;
+    const baseId = isCustom ? `${product.id}-${Date.now()}` : product.id;
+    const cartItemId = isSubscription ? `${baseId}-sub` : baseId;
 
     addItem({
-      id: isSubscription ? `${product.id}-sub` : product.id,
+      id: cartItemId,
       name: product.name,
       price_paise: finalPrice,
       image: product.images?.[0] || '/almonds.png',
       quantity: quantity,
-      weight: product.weight,
+      weight: weight,
       is_subscription: isSubscription,
+      configuration: customData?.ingredients ? { ingredients: customData.ingredients } : undefined
     });
     addToast(`${product.name} added to your collection.`, 'success', {
       label: 'Go to Checkout',

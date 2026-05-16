@@ -203,7 +203,7 @@ export default function AboutPage() {
                 href="/shop/daily-ritual-mix-essentials"
                 className="group flex items-center text-champagne font-serif text-xl hover:text-brand-gold transition-colors"
               >
-                Explore Daily System
+                Explore Daily Mix
                 <span className="ml-3 group-hover:translate-x-2 transition-transform">→</span>
               </Link>
             </motion.div>
@@ -234,7 +234,7 @@ export default function AboutPage() {
                 href="/shop/tailored-mix-configure"
                 className="group flex items-center text-champagne font-serif text-xl hover:text-soft-gold transition-colors"
               >
-                Build Your Tailored System
+                Build Your Tailored Mix
                 <span className="ml-3 group-hover:translate-x-2 transition-transform">→</span>
               </Link>
             </motion.div>

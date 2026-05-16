@@ -186,12 +186,38 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
       </section>
 
       {/* Buy Section */}
-      <section id="buy-section" className="py-32 bg-charcoal/40 border-y border-gold-border/10 relative overflow-hidden">
-        {/* Background Accents */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
+      <section id="buy-section" className="py-32 bg-obsidian relative overflow-hidden shadow-[inset_0_0_150px_rgba(212,175,55,0.05)] border-y border-brand-gold/20">
+        {/* Elaborate Background Accents for depth */}
+        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-brand-gold/10 rounded-full blur-[120px] translate-x-1/4 mix-blend-screen pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-brand-gold/5 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/4 mix-blend-screen pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 relative z-10">
+          {/* Section Header to make it stand out */}
+          <div className="text-center mb-20 space-y-6">
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-block border border-brand-gold/30 text-brand-gold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.3em] bg-brand-gold/5 backdrop-blur-sm">
+              Purchase Options
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="font-serif text-5xl md:text-6xl lg:text-7xl text-champagne italic drop-shadow-lg">
+              Discover Your Ritual
+            </motion.h2>
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 0.7, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="w-32 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto"
+            />
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
 
             {/* Left Column: Product Info & Options */}
@@ -199,9 +225,15 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
               {/* Product Info */}
               <div>
                 <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-4 block">Product</span>
-                <div className="p-6 rounded-3xl border border-brand-gold bg-brand-gold/10 shadow-[0_0_30px_rgba(212,175,55,0.15)]">
-                  <h4 className="font-serif text-xl text-brand-gold mb-1">{product.name}</h4>
-                  <p className="text-gold-dust/40 text-xs uppercase tracking-widest">{product.weight}</p>
+                <div className="p-6 rounded-3xl border transition-all duration-500 relative overflow-hidden border-brand-gold/40 bg-brand-gold/5 shadow-[0_0_30px_rgba(212,175,55,0.08)]">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-brand-gold shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
+                  <div className="relative z-10 flex justify-between items-center">
+                    <div>
+                      <h4 className="font-serif text-xl text-champagne mb-1">{product.name}</h4>
+                      <p className="text-gold-dust/40 text-xs uppercase tracking-widest">{product.weight}</p>
+                    </div>
+                    <CheckCircle2 className="text-brand-gold" size={24} />
+                  </div>
                 </div>
               </div>
 
@@ -251,74 +283,82 @@ export default function DailyRitualLayout({ product, related, onAddToCart }: Lay
             </div>
 
             {/* Right Column: Pricing & Checkout */}
-            <div className="lg:col-span-5">
-              <div className="bg-obsidian/60 backdrop-blur-xl border border-gold-border/20 rounded-[3rem] p-10 lg:p-12 sticky top-32 shadow-2xl">
-                <div className="space-y-8">
-                  <div className="flex justify-between items-end">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-gold/60">Total Value</span>
-                      <div className="flex items-baseline space-x-2">
-                        <h3 className="font-serif text-5xl text-champagne">
-                          ₹{((displayPrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-                        </h3>
-                        {isSubscription && discountPct > 0 && (
-                          <span className="text-gold-dust/40 line-through text-lg">
-                            ₹{((basePrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-                          </span>
-                        )}
+            <div className="lg:col-span-5 sticky top-32">
+              <div className="relative group">
+                {/* Glowing border effect */}
+                <div className="absolute -inset-1 bg-gradient-to-b from-brand-gold/30 to-brand-gold/5 rounded-[3rem] blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-1000" />
+
+                <div className="relative bg-obsidian/90 backdrop-blur-3xl border border-brand-gold/40 rounded-[3rem] p-10 lg:p-12 shadow-[0_20px_60px_rgba(212,175,55,0.15)] overflow-hidden">
+                  {/* Top inner highlight */}
+                  <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
+
+                  <div className="space-y-8">
+                    <div className="flex justify-between items-end">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-gold/60">Total Value</span>
+                        <div className="flex items-baseline space-x-2">
+                          <h3 className="font-serif text-5xl text-champagne">
+                            ₹{((displayPrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                          </h3>
+                          {isSubscription && discountPct > 0 && (
+                            <span className="text-gold-dust/40 line-through text-lg">
+                              ₹{((basePrice * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end">
+                        <div className="flex items-center bg-charcoal/50 rounded-full border border-gold-border/10 p-1">
+                          <button
+                            onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                            className="p-2 hover:text-brand-gold transition-colors"
+                          >
+                            <Minus size={16} />
+                          </button>
+                          <span className="w-10 text-center font-bold text-champagne">{quantity}</span>
+                          <button
+                            onClick={() => setQuantity(quantity + 1)}
+                            className="p-2 hover:text-brand-gold transition-colors"
+                          >
+                            <Plus size={16} />
+                          </button>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex flex-col items-end">
-                      <div className="flex items-center bg-charcoal/50 rounded-full border border-gold-border/10 p-1">
-                        <button
-                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                          className="p-2 hover:text-brand-gold transition-colors"
-                        >
-                          <Minus size={16} />
-                        </button>
-                        <span className="w-10 text-center font-bold text-champagne">{quantity}</span>
-                        <button
-                          onClick={() => setQuantity(quantity + 1)}
-                          className="p-2 hover:text-brand-gold transition-colors"
-                        >
-                          <Plus size={16} />
-                        </button>
+
+                    <div className="space-y-4 pt-8 border-t border-gold-border/10">
+                      <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
+                        <Truck size={16} className="text-brand-gold" />
+                        <span>Complimentary Premium Shipping</span>
+                      </div>
+                      <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
+                        <Shield size={16} className="text-brand-gold" />
+                        <span>Secure Encrypted Checkout</span>
                       </div>
                     </div>
+
+                    <button
+                      onClick={() => {
+                        if (isAdded) {
+                          router.push('/cart');
+                        } else {
+                          onAddToCart(quantity, isSubscription);
+                          setIsAdded(true);
+                        }
+                      }}
+                      className={`w-full uppercase text-[12px] tracking-[0.3em] py-6 rounded-full font-bold text-lg hover:scale-[1.02] transition-all flex items-center justify-center space-x-3 shadow-[0_20px_40px_rgba(212,175,55,0.2)] ${isAdded
+                        ? 'bg-white text-obsidian border border-brand-gold'
+                        : 'bg-brand-gold text-obsidian hover:bg-white'
+                        }`}
+                    >
+                      <ShoppingBag size={20} />
+                      <span>{isAdded ? 'Go to Checkout' : 'Commit to the Ritual'}</span>
+                    </button>
+
+                    <p className="text-[10px] text-center text-gold-dust/40 uppercase tracking-widest leading-loose">
+                      Next shipment scheduled for arrival <br /> within 48-72 hours of confirmation.
+                    </p>
                   </div>
-
-                  <div className="space-y-4 pt-8 border-t border-gold-border/10">
-                    <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
-                      <Truck size={16} className="text-brand-gold" />
-                      <span>Complimentary Premium Shipping</span>
-                    </div>
-                    <div className="flex items-center space-x-3 text-gold-dust/60 text-sm">
-                      <Shield size={16} className="text-brand-gold" />
-                      <span>Secure Encrypted Checkout</span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      if (isAdded) {
-                        router.push('/cart');
-                      } else {
-                        onAddToCart(quantity, isSubscription);
-                        setIsAdded(true);
-                      }
-                    }}
-                    className={`w-full uppercase text-[12px] tracking-[0.3em] py-6 rounded-full font-bold text-lg hover:scale-[1.02] transition-all flex items-center justify-center space-x-3 shadow-[0_20px_40px_rgba(212,175,55,0.2)] ${isAdded
-                      ? 'bg-white text-obsidian border border-brand-gold'
-                      : 'bg-brand-gold text-obsidian hover:bg-white'
-                      }`}
-                  >
-                    <ShoppingBag size={20} />
-                    <span>{isAdded ? 'Go to Checkout' : 'Commit to the Ritual'}</span>
-                  </button>
-
-                  <p className="text-[10px] text-center text-gold-dust/40 uppercase tracking-widest leading-loose">
-                    Next shipment scheduled for arrival <br /> within 48-72 hours of confirmation.
-                  </p>
                 </div>
               </div>
             </div>

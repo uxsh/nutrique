@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS public.orders (
     razorpay_payment_id TEXT,
     status TEXT DEFAULT 'pending', -- 'pending', 'paid', 'failed'
     amount_paise INTEGER NOT NULL,
-    items JSONB DEFAULT '[]', -- Array of items: {product_id, name, quantity, price_paise}
+    items JSONB DEFAULT '[]', -- Array of items: {product_id, name, quantity, price_paise, weight, is_subscription, configuration?: { ingredients: {...} }}
     customer_email TEXT,
     customer_name TEXT,
     shipping_address JSONB,

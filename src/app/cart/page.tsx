@@ -48,7 +48,7 @@ export default function CartPage() {
             email: user.email,
             name: user.user_metadata?.full_name
           } : guestInfo,
-          items: items.map(i => ({ id: i.id, name: i.name, quantity: i.quantity, price: i.price_paise, is_subscription: i.is_subscription || false }))
+          items: items.map(i => ({ id: i.id, name: i.name, quantity: i.quantity, price: i.price_paise, is_subscription: i.is_subscription || false, weight: i.weight, configuration: i.configuration }))
         }),
       }).catch(() => null);
 

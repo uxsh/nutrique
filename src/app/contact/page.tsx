@@ -33,8 +33,8 @@ export default function ContactPage() {
             <div className="space-y-8">
               {[
                 { icon: <Mail />, title: "Email", value: "support@nutrique.live" },
-                { icon: <Phone />, title: "Phone", value: "+91 8910-849-689" },
-                { icon: <InstagramIcon />, title: "Instagram", value: "@nutrique.wellness" },
+                { icon: <Phone />, title: "Phone", value: "+91 8910849689" },
+                { icon: <InstagramIcon />, title: "Instagram", value: "@nutriquehq" },
               ].map((item, i) => (
                 <div key={i} className="flex items-start space-x-6">
                   <div className="bg-charcoal text-brand-gold p-4 rounded-2xl border border-gold-border/30">
@@ -62,7 +62,7 @@ export default function ContactPage() {
             </div>
 
             <a
-              href="https://chat.whatsapp.com/your-group-link"
+              href="https://chat.whatsapp.com/LrFBRrfpNfJ5zdFryyNNp0"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full bg-brand-gold text-obsidian py-5 rounded-2xl font-sans font-bold text-xl hover:bg-soft-gold transition-all shadow-lg flex items-center justify-center space-x-3 group"

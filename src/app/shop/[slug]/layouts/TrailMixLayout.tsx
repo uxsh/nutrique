@@ -3,22 +3,101 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap, ChevronDown, CheckCircle2, Sliders, Scale, Box, Sun, Wind, Droplets } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft, ShoppingBag, Star, Shield, Leaf, Zap, ChevronDown, CheckCircle2, Sliders, Scale, Box, Sun, Wind, Droplets, Minus, Plus, AlertCircle, Calendar, Package } from 'lucide-react';
 
 interface LayoutProps {
   product: any;
   related: any[];
-  onAddToCart: (quantity: number, isSubscription: boolean) => void;
+  onAddToCart: (quantity: number, isSubscription: boolean, customData?: any) => void;
 }
 
 export default function TrailMixLayout({ product, related, onAddToCart }: LayoutProps) {
+  const router = useRouter();
+  const [selectedWeight, setSelectedWeight] = useState(500);
+  const [isSubscription, setIsSubscription] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [isAdded, setIsAdded] = useState(false);
+  const [selections, setSelections] = useState<Record<string, number>>({
+    "Walnuts": 34,
+    "Cashews": 33,
+    "Almonds": 33,
+    "Dates": 0,
+    "Raisins": 0
+  });
+  const [included, setIncluded] = useState<Record<string, boolean>>({
+    "Walnuts": true,
+    "Cashews": true,
+    "Almonds": true,
+    "Dates": false,
+    "Raisins": false
+  });
+
   const ingredients = [
-    { name: "Dates", description: "Natural sweetness & fiber" },
-    { name: "Raisins", description: "Quick energy & antioxidants" },
-    { name: "Cashews", description: "Creamy texture & minerals" },
-    { name: "Walnuts", description: "Brain health & Omega-3s" },
-    { name: "Almonds", description: "Vitamin E & healthy fats" }
+    { name: "Walnuts", description: "Brain health & Omega-3s", price: 2.5 },
+    { name: "Cashews", description: "Creamy texture & minerals", price: 1.7 },
+    { name: "Almonds", description: "Vitamin E & healthy fats", price: 1.8 },
+    { name: "Dates", description: "Natural sweetness & fiber", price: 1.1 },
+    { name: "Raisins", description: "Quick energy & antioxidants", price: 1.1 }
   ];
+
+  const OVERHEAD = {
+    500: 200,
+    1000: 350,
+    1500: 450
+  };
+
+  const MARKUP = 1.35; // Increased markup for custom assembly
+
+  const calculateTotalPrice = () => {
+    let rawCost = 0;
+    ingredients.forEach(ing => {
+      if (included[ing.name]) {
+        const grams = (selectedWeight * (selections[ing.name] || 0)) / 100;
+        rawCost += grams * ing.price;
+      }
+    });
+
+    const overhead = OVERHEAD[selectedWeight as keyof typeof OVERHEAD];
+    const basePrice = (rawCost + overhead) * MARKUP;
+    return Math.round(basePrice * 100); // Return in paise
+  };
+
+  const totalPricePaise = calculateTotalPrice();
+  const discountPct = 10;
+  const discountedPricePaise = Math.round(totalPricePaise * (1 - discountPct / 100));
+  const displayPricePaise = isSubscription ? discountedPricePaise : totalPricePaise;
+
+  const totalPercentage = Object.entries(selections)
+    .filter(([name]) => included[name])
+    .reduce((sum, [_, pct]) => sum + pct, 0);
+
+  const selectedCount = Object.values(included).filter(Boolean).length;
+  const isValid = totalPercentage === 100 && selectedCount >= 3;
+
+  const handlePercentageChange = (name: string, value: number) => {
+    setSelections(prev => ({ ...prev, [name]: value }));
+    setIsAdded(false);
+  };
+
+  const toggleIngredient = (name: string) => {
+    setIncluded(prev => {
+      const newState = { ...prev, [name]: !prev[name] };
+      if (!newState[name]) {
+        setSelections(s => ({ ...s, [name]: 0 }));
+      } else if (selections[name] === 0) {
+        setSelections(s => ({ ...s, [name]: 10 }));
+      }
+      return newState;
+    });
+    setIsAdded(false);
+  };
+
+  // Reset "Go to Checkout" button when options change
+  useEffect(() => {
+    setIsAdded(false);
+  }, [isSubscription, selectedWeight, selections, included]);
 
   return (
     <div className="bg-obsidian min-h-screen text-champagne overflow-x-hidden">
@@ -63,11 +142,13 @@ export default function TrailMixLayout({ product, related, onAddToCart }: Layout
             </p>
             <div className="pt-8 flex flex-col items-center space-y-6">
               <button
-                onClick={() => onAddToCart(1, false)}
+                onClick={() => {
+                  document.getElementById('buy-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="uppercase text-[12px] tracking-[0.25em] bg-brand-gold text-obsidian px-12 py-5 rounded-full font-semibold text-lg hover:bg-brand-gold/200 hover:text-champagne hover:scale-101 transition-transform shadow-[0_0_30px_rgba(212,175,55,0.3)] flex items-center space-x-3"
               >
                 <ShoppingBag size={20} />
-                <span>Configure Blend — ₹{(product.price_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
+                <span>Configure Your Mix</span>
               </button>
 
               <div className="flex items-center space-x-6 text-[10px] text-gold-dust/40 uppercase tracking-[0.2em] font-bold">
@@ -162,27 +243,276 @@ export default function TrailMixLayout({ product, related, onAddToCart }: Layout
         </div>
       </section>
 
-      {/* Ingredient Configuration Section */}
-      <section className="py-32 bg-charcoal/30 border-y border-gold-border/10">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="font-serif text-4xl italic text-brand-gold">Ingredient Configuration</h2>
-            <p className="text-gold-dust/60 uppercase tracking-widest text-xs font-bold">Choose 3–5 ingredients • Max 70% per item</p>
+      {/* Buy & Configuration Section */}
+      <section id="buy-section" className="py-32 bg-obsidian relative overflow-hidden shadow-[inset_0_0_150px_rgba(212,175,55,0.05)] border-y border-brand-gold/20">
+        {/* Elaborate Background Accents for depth */}
+        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-brand-gold/10 rounded-full blur-[120px] translate-x-1/4 mix-blend-screen pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-brand-gold/5 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/4 mix-blend-screen pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          {/* Section Header to make it stand out */}
+          <div className="text-center mb-20 space-y-6">
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-block border border-brand-gold/30 text-brand-gold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.3em] bg-brand-gold/5 backdrop-blur-sm">
+              Purchase Options
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="font-serif text-5xl md:text-6xl lg:text-7xl text-champagne italic drop-shadow-lg">
+              Configure Your Mix
+            </motion.h2>
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 0.7, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="w-32 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto"
+            />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {ingredients.map((ing, i) => (
-              <div key={i} className="flex items-center justify-between p-6 rounded-2xl bg-obsidian border border-gold-border/10 hover:border-brand-gold/30 transition-colors group">
-                <div className="flex items-center space-x-4">
-                  <div className="w-2 h-2 rounded-full bg-brand-gold/40 group-hover:bg-brand-gold transition-colors" />
-                  <span className="font-serif text-2xl text-champagne group-hover:text-brand-gold transition-colors">{ing.name}</span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+            {/* Left Column: Configuration */}
+            <div className="lg:col-span-7 space-y-12">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-6 block">1. Select Quantity</span>
+                <div className="grid grid-cols-3 gap-4">
+                  {[500, 1000, 1500].map((w) => (
+                    <button
+                      key={w}
+                      onClick={() => setSelectedWeight(w)}
+                      className={`p-4 rounded-2xl border transition-all ${selectedWeight === w
+                        ? 'border-brand-gold bg-brand-gold/10 text-champagne'
+                        : 'border-gold-border/10 bg-obsidian/20 text-gold-dust/40 hover:border-gold-border/30'
+                        }`}
+                    >
+                      <div className="text-xl font-serif">{w / 1000 >= 1 ? `${w / 1000}kg` : `${w}g`}</div>
+                      <div className="text-[10px] uppercase tracking-widest mt-1">Ritual Size</div>
+                    </button>
+                  ))}
                 </div>
-                <span className="font-sans text-gold-dust/60 text-sm italic">{ing.description}</span>
               </div>
-            ))}
-            <div className="md:col-span-2 p-6 rounded-2xl bg-brand-gold/5 border border-brand-gold/20 text-center">
-              <p className="text-brand-gold font-sans text-sm tracking-wide">
-                Precision mixing ensures compositional balance and nutritional consistency.
-              </p>
+
+              <div>
+                <div className="flex justify-between items-end mb-6">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold block">2. Configure Ingredients</span>
+                    <p className="text-gold-dust/40 text-[10px] uppercase tracking-widest mt-2">Select 3-5 items • Range 10% - 70%</p>
+                  </div>
+                  <div className={`text-right ${totalPercentage === 100 ? 'text-brand-gold' : 'text-red-400'}`}>
+                    <span className="text-[10px] font-bold uppercase tracking-widest block mb-1">Total Composition</span>
+                    <span className="text-2xl font-serif">{totalPercentage}%</span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {ingredients.map((ing) => (
+                    <div
+                      key={ing.name}
+                      className={`p-6 rounded-3xl border transition-all duration-500 relative overflow-hidden ${included[ing.name]
+                        ? 'border-brand-gold/40 bg-brand-gold/5 shadow-[0_0_30px_rgba(212,175,55,0.08)]'
+                        : 'border-gold-border/10 bg-obsidian/20 opacity-60 hover:opacity-100 hover:border-gold-border/30'
+                        }`}
+                    >
+                      {included[ing.name] && <div className="absolute top-0 left-0 w-1 h-full bg-brand-gold shadow-[0_0_10px_rgba(212,175,55,0.8)]" />}
+                      <div className="flex items-center justify-between mb-4">
+                        <button
+                          onClick={() => toggleIngredient(ing.name)}
+                          className="flex items-center space-x-4 text-left group"
+                        >
+                          <div className={`w-6 h-6 rounded-full border flex items-center justify-center transition-colors ${included[ing.name] ? 'bg-brand-gold border-brand-gold text-obsidian' : 'border-gold-border/30 group-hover:border-brand-gold/50'}`}>
+                            {included[ing.name] && <CheckCircle2 size={14} />}
+                          </div>
+                          <div>
+                            <h5 className="font-bold text-champagne uppercase tracking-widest text-sm">{ing.name}</h5>
+                            <p className="text-gold-dust/40 text-[10px]">{ing.description}</p>
+                          </div>
+                        </button>
+                        {included[ing.name] && (
+                          <div className="text-brand-gold font-serif text-xl">
+                            {selections[ing.name]}%
+                          </div>
+                        )}
+                      </div>
+
+                      {included[ing.name] && (
+                        <div className="space-y-2">
+                          <input
+                            type="range"
+                            min="10"
+                            max="70"
+                            step="1"
+                            value={selections[ing.name] || 10}
+                            onChange={(e) => handlePercentageChange(ing.name, parseInt(e.target.value))}
+                            className="w-full h-1 bg-charcoal rounded-lg appearance-none cursor-pointer accent-brand-gold"
+                          />
+                          <div className="flex justify-between text-[10px] text-gold-dust/30 uppercase tracking-tighter">
+                            <span>10%</span>
+                            <span>Composition Intensity</span>
+                            <span>70%</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {!isValid && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center space-x-3 text-red-400 text-xs"
+                  >
+                    <AlertCircle size={16} />
+                    <span>
+                      {selectedCount < 3
+                        ? `Please select at least 3 ingredients (Current: ${selectedCount})`
+                        : `Composition must equal 100% (Current: ${totalPercentage}%)`}
+                    </span>
+                  </motion.div>
+                )}
+              </div>
+
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-6 block">3. Delivery Frequency</span>
+                <div className="space-y-4">
+                  <button
+                    onClick={() => setIsSubscription(true)}
+                    className={`w-full p-6 rounded-3xl border transition-all flex items-center justify-between group ${isSubscription
+                      ? 'border-brand-gold bg-brand-gold/5'
+                      : 'border-gold-border/10 bg-obsidian/20 opacity-60 hover:opacity-100'
+                      }`}
+                  >
+                    <div className="flex items-center space-x-4 text-left">
+                      <div className={`p-3 rounded-2xl transition-colors ${isSubscription ? 'bg-brand-gold text-obsidian' : 'bg-charcoal text-gold-dust'}`}>
+                        <Calendar size={20} />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-champagne uppercase tracking-widest text-sm">Subscribe & Save</h5>
+                        <p className="text-gold-dust/40 text-xs">Delivered every 30 days • Cancel anytime • {discountPct}% off</p>
+                      </div>
+                    </div>
+                    {isSubscription && <CheckCircle2 className="text-brand-gold" size={24} />}
+                  </button>
+
+                  <button
+                    onClick={() => setIsSubscription(false)}
+                    className={`w-full p-6 rounded-3xl border transition-all flex items-center justify-between group ${!isSubscription
+                      ? 'border-brand-gold bg-brand-gold/5'
+                      : 'border-gold-border/10 bg-obsidian/20 opacity-60 hover:opacity-100'
+                      }`}
+                  >
+                    <div className="flex items-center space-x-4 text-left">
+                      <div className={`p-3 rounded-2xl transition-colors ${!isSubscription ? 'bg-brand-gold text-obsidian' : 'bg-charcoal text-gold-dust'}`}>
+                        <Package size={20} />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-champagne uppercase tracking-widest text-sm">One-time Purchase</h5>
+                        <p className="text-gold-dust/40 text-xs">Single delivery • Standard pricing</p>
+                      </div>
+                    </div>
+                    {!isSubscription && <CheckCircle2 className="text-brand-gold" size={24} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Pricing & Checkout */}
+            <div className="lg:col-span-5 sticky top-32">
+              <div className="relative group">
+                {/* Glowing border effect */}
+                <div className="absolute -inset-1 bg-gradient-to-b from-brand-gold/30 to-brand-gold/5 rounded-[3rem] blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-1000" />
+
+                <div className="relative bg-obsidian/90 backdrop-blur-3xl border border-brand-gold/40 rounded-[3rem] p-10 lg:p-12 shadow-[0_20px_60px_rgba(212,175,55,0.15)] overflow-hidden">
+                  {/* Top inner highlight */}
+                  <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
+
+                  <div className="space-y-8">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-gold/60">Estimated Configuration Value</span>
+                      <div className="flex items-baseline space-x-2 mt-2">
+                        <h3 className="font-serif text-5xl text-champagne">
+                          ₹{((displayPricePaise * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                        </h3>
+                        {isSubscription && (
+                          <span className="text-gold-dust/40 line-through text-lg">
+                            ₹{((totalPricePaise * quantity) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between py-6 border-y border-gold-border/10">
+                      <span className="text-xs font-bold uppercase tracking-widest text-gold-dust/60">Batch Quantity</span>
+                      <div className="flex items-center bg-charcoal/50 rounded-full border border-gold-border/10 p-1">
+                        <button
+                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                          className="p-2 hover:text-brand-gold transition-colors"
+                        >
+                          <Minus size={16} />
+                        </button>
+                        <span className="w-10 text-center font-bold text-champagne">{quantity}</span>
+                        <button
+                          onClick={() => setQuantity(quantity + 1)}
+                          className="p-2 hover:text-brand-gold transition-colors"
+                        >
+                          <Plus size={16} />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-3 text-gold-dust/60 text-xs uppercase tracking-widest">
+                        <Shield size={14} className="text-brand-gold" />
+                        <span>Lab-Tested Components</span>
+                      </div>
+                      <div className="flex items-center space-x-3 text-gold-dust/60 text-xs uppercase tracking-widest">
+                        <Scale size={14} className="text-brand-gold" />
+                        <span>Precision-Weighted Assembly</span>
+                      </div>
+                    </div>
+
+                    <button
+                      disabled={!isValid}
+                      onClick={() => {
+                        if (isAdded) {
+                          router.push('/cart');
+                        } else {
+                          const activeIngredients = Object.entries(selections)
+                            .filter(([name]) => included[name])
+                            .reduce((acc, [name, pct]) => ({ ...acc, [name]: pct }), {});
+
+                          onAddToCart(quantity, isSubscription, {
+                            weight: `${selectedWeight}g`,
+                            price_paise: displayPricePaise,
+                            ingredients: activeIngredients
+                          });
+                          setIsAdded(true);
+                        }
+                      }}
+                      className={`w-full uppercase text-[12px] tracking-[0.3em] py-6 rounded-full font-bold text-lg hover:scale-[1.02] transition-all flex items-center justify-center space-x-3 shadow-[0_20px_40px_rgba(212,175,55,0.2)] ${!isValid
+                        ? 'bg-charcoal text-gold-dust/20 cursor-not-allowed border border-gold-border/10 shadow-none'
+                        : isAdded
+                          ? 'bg-white text-obsidian border border-brand-gold'
+                          : 'bg-brand-gold text-obsidian hover:bg-white'
+                        }`}
+                    >
+                      <ShoppingBag size={20} />
+                      <span>{isAdded ? 'Go to Checkout' : 'Secure This Blend'}</span>
+                    </button>
+
+                    <p className="text-[10px] text-center text-gold-dust/40 uppercase tracking-widest leading-loose">
+                      Custom mixes require 24h lead time for <br /> precision preparation and sealing.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

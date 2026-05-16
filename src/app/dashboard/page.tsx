@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Package, Clock, CheckCircle2, User as UserIcon, LogOut, Settings, CreditCard, ChevronRight, Save } from 'lucide-react';
 import { useToastStore } from '@/store/useToastStore';
+import { useRouter } from 'next/navigation';
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<'orders' | 'settings'>('orders');
@@ -14,6 +15,7 @@ export default function Dashboard() {
   const [profile, setProfile] = useState<any>({ full_name: '' });
   const [updating, setUpdating] = useState(false);
   const addToast = useToastStore((state) => state.addToast);
+  const router = useRouter();
 
   useEffect(() => {
     async function fetchData() {
@@ -23,14 +25,14 @@ export default function Dashboard() {
         return;
       }
       setUser(user);
-      
+
       // Fetch Profile
       const { data: profileData } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', user.id)
         .single();
-      
+
       if (profileData) {
         setProfile({
           ...profileData,
@@ -46,11 +48,11 @@ export default function Dashboard() {
         .select('*')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
-      
+
       if (ordersData) setOrders(ordersData);
       setLoading(false);
     }
-    
+
     fetchData();
   }, []);
 
@@ -89,7 +91,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="bg-obsidian min-h-screen flex items-center justify-center">
-        <motion.div 
+        <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
           className="h-12 w-12 border-4 border-brand-gold border-t-transparent rounded-full"
@@ -101,21 +103,21 @@ export default function Dashboard() {
   return (
     <div className="bg-obsidian min-h-screen pt-32 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
           <div>
             <div className="flex items-center space-x-4 mb-4">
               <span className="bg-brand-gold/10 text-brand-gold text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full border border-brand-gold/20">
-                Premium Member
+                Member
               </span>
             </div>
             <h1 className="font-serif text-5xl md:text-6xl font-bold text-champagne">
-              {profile?.full_name?.split(' ')[0] || 'Member'}'s <span className="italic text-brand-gold">Sanctuary</span>
+              {profile?.full_name?.split(' ')[0] || 'Member'}'s <span className="italic text-brand-gold">Profile</span>
             </h1>
           </div>
-          
-          <button 
+
+          <button
             onClick={handleLogout}
             className="flex items-center space-x-2 text-gold-dust/40 hover:text-red-400 transition-colors font-sans font-bold uppercase tracking-widest text-xs group"
           >
@@ -125,10 +127,10 @@ export default function Dashboard() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-16">
-          
+
           {/* Navigation Sidebar */}
           <div className="lg:col-span-1 space-y-4">
-            <button 
+            <button
               onClick={() => setActiveTab('orders')}
               className={`w-full flex items-center justify-between p-6 rounded-2xl transition-all ${activeTab === 'orders' ? 'bg-brand-gold text-obsidian shadow-xl' : 'bg-charcoal text-champagne hover:bg-brand-gold/5 border border-gold-border/20'}`}
             >
@@ -139,7 +141,7 @@ export default function Dashboard() {
               <ChevronRight size={18} opacity={activeTab === 'orders' ? 1 : 0.2} />
             </button>
 
-            <button 
+            <button
               onClick={() => setActiveTab('settings')}
               className={`w-full flex items-center justify-between p-6 rounded-2xl transition-all ${activeTab === 'settings' ? 'bg-brand-gold text-obsidian shadow-xl' : 'bg-charcoal text-champagne hover:bg-brand-gold/5 border border-gold-border/20'}`}
             >
@@ -151,9 +153,9 @@ export default function Dashboard() {
             </button>
 
             <div className="p-8 bg-brand-gold/5 rounded-3xl border border-gold-border/20 mt-8">
-              <h4 className="font-serif text-lg font-bold text-champagne mb-2">Concierge Support</h4>
-              <p className="text-sm text-gold-dust leading-relaxed mb-4">Our curators are available to assist with your private collection.</p>
-              <button className="text-brand-gold font-bold text-sm hover:underline">Contact Curators</button>
+              <h4 className="font-serif text-lg text-champagne mb-2">Support</h4>
+              <p className="text-sm text-gold-dust leading-relaxed mb-4">Our team is available to assist with your orders.</p>
+              <button className="text-brand-gold font-bold text-sm hover:underline" onClick={() => router.push('/contact')}>Contact Us</button>
             </div>
           </div>
 
@@ -161,7 +163,7 @@ export default function Dashboard() {
           <div className="lg:col-span-3">
             <AnimatePresence mode="wait">
               {activeTab === 'orders' ? (
-                <motion.div 
+                <motion.div
                   key="orders"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -178,13 +180,13 @@ export default function Dashboard() {
                       <div className="bg-obsidian w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border border-gold-border/10">
                         <Package size={32} className="text-brand-gold/20" />
                       </div>
-                      <p className="text-gold-dust font-sans text-lg">Your collection is currently empty.</p>
-                      <button className="mt-6 text-brand-gold font-bold hover:underline">Explore Our Harvest</button>
+                      <p className="text-gold-dust font-sans text-lg">Your orders are currently empty.</p>
+                      <button className="mt-6 text-brand-gold font-bold hover:underline" onClick={() => router.push('/shop')}>Explore Our Collection</button>
                     </div>
                   ) : (
                     <div className="space-y-6">
                       {orders.map((order) => (
-                        <div 
+                        <div
                           key={order.id}
                           className="bg-charcoal p-8 rounded-3xl shadow-sm border border-gold-border/20 hover:border-brand-gold/50 transition-all group"
                         >
@@ -204,7 +206,7 @@ export default function Dashboard() {
                                 </div>
                               </div>
                             </div>
-                            
+
                             <div className="flex flex-col md:items-end gap-3 w-full md:w-auto">
                               <div className={`flex items-center space-x-2 px-4 py-1 rounded-full border ${order.status === 'paid' ? 'bg-green-900/20 border-green-800/30 text-green-400' : 'bg-brand-gold/5 border-brand-gold/10 text-brand-gold'}`}>
                                 {order.status === 'paid' ? <CheckCircle2 size={14} /> : <Clock size={14} />}
@@ -221,7 +223,7 @@ export default function Dashboard() {
                   )}
                 </motion.div>
               ) : (
-                <motion.div 
+                <motion.div
                   key="settings"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -237,8 +239,8 @@ export default function Dashboard() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-3">
                         <label className="text-[10px] font-bold text-gold-dust/40 uppercase tracking-[0.2em] ml-1">Full Name</label>
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           value={profile.full_name}
                           onChange={(e) => setProfile({ ...profile, full_name: e.target.value })}
                           className="w-full bg-charcoal border border-gold-border/20 rounded-2xl p-5 outline-none focus:border-brand-gold transition-colors font-sans text-champagne shadow-sm"
@@ -247,8 +249,8 @@ export default function Dashboard() {
                       </div>
                       <div className="space-y-3">
                         <label className="text-[10px] font-bold text-gold-dust/40 uppercase tracking-[0.2em] ml-1">Email Address</label>
-                        <input 
-                          type="email" 
+                        <input
+                          type="email"
                           disabled
                           value={user?.email}
                           className="w-full bg-obsidian border border-gold-border/10 rounded-2xl p-5 outline-none font-sans text-gold-dust/40 cursor-not-allowed"
@@ -256,7 +258,7 @@ export default function Dashboard() {
                       </div>
                     </div>
 
-                    <button 
+                    <button
                       type="submit"
                       disabled={updating}
                       className="bg-brand-gold text-obsidian px-10 py-5 rounded-2xl font-sans font-bold flex items-center space-x-3 hover:bg-soft-gold transition-all shadow-xl disabled:opacity-50"
@@ -271,22 +273,6 @@ export default function Dashboard() {
                       )}
                     </button>
                   </form>
-
-                  <div className="pt-12 border-t border-gold-border/10">
-                    <h3 className="font-serif text-2xl font-bold text-champagne mb-6">Security & Privacy</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-6 bg-charcoal rounded-2xl border border-gold-border/20">
-                        <div className="flex items-center space-x-4 text-champagne">
-                          <div className="p-3 bg-obsidian rounded-xl border border-gold-border/10"><CreditCard size={20} /></div>
-                          <div>
-                            <p className="font-bold">Two-Factor Authentication</p>
-                            <p className="text-xs text-gold-dust/40">Highly recommended for premium accounts</p>
-                          </div>
-                        </div>
-                        <button className="text-brand-gold font-bold text-sm">Enable</button>
-                      </div>
-                    </div>
-                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

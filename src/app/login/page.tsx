@@ -5,12 +5,15 @@ import { supabase } from '@/lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Lock, ArrowRight, CheckCircle2, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
+import { sendVerificationCode, verifyCode } from '../actions';
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
+  const [step, setStep] = useState<'auth' | 'verify'>('auth');
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
+  const [verificationCode, setVerificationCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -21,14 +24,17 @@ export default function AuthPage() {
     setError(null);
 
     try {
-      if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
-        window.location.href = '/dashboard';
-      } else {
+      if (step === 'auth' && !isLogin) {
+        // Send verification code instead of signing up immediately
+        const res = await sendVerificationCode(email);
+        if (res.error) throw new Error(res.error);
+        setStep('verify');
+      } else if (step === 'verify' && !isLogin) {
+        // Verify the code
+        const verifyRes = await verifyCode(email, verificationCode);
+        if (verifyRes.error) throw new Error(verifyRes.error);
+
+        // Code is correct, now create the account
         const { error } = await supabase.auth.signUp({
           email,
           password,
@@ -40,6 +46,14 @@ export default function AuthPage() {
         });
         if (error) throw error;
         setSuccess(true);
+        setStep('auth');
+      } else if (isLogin) {
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (error) throw error;
+        window.location.href = '/dashboard';
       }
     } catch (err: any) {
       setError(err.message);
@@ -114,53 +128,79 @@ export default function AuthPage() {
             </p>
 
             <form onSubmit={handleAuth} className="space-y-6">
-              {!isLogin && (
+              {step === 'auth' ? (
+                <>
+                  {!isLogin && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="space-y-2"
+                    >
+                      <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
+                        <UserIcon size={14} className="mr-2" /> Full Name
+                      </label>
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        required={!isLogin}
+                        className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
+                        placeholder="John Doe"
+                      />
+                    </motion.div>
+                  )}
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
+                      <Mail size={14} className="mr-2" /> Email Address
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
+                      placeholder="name@example.com"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
+                      <Lock size={14} className="mr-2" /> Password
+                    </label>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                </>
+              ) : (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-2"
                 >
                   <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
-                    <UserIcon size={14} className="mr-2" /> Full Name
+                    <Lock size={14} className="mr-2" /> Verification Code
                   </label>
                   <input
                     type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    required={!isLogin}
-                    className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
-                    placeholder="John Doe"
+                    value={verificationCode}
+                    onChange={(e) => setVerificationCode(e.target.value)}
+                    required
+                    className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors text-center text-2xl tracking-widest"
+                    placeholder="000000"
+                    maxLength={6}
                   />
+                  <p className="text-sm text-gold-dust text-center mt-4">
+                    We sent a 6-digit code to {email}. Please enter it to verify your account.
+                  </p>
                 </motion.div>
               )}
-
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
-                  <Mail size={14} className="mr-2" /> Email Address
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
-                  placeholder="name@example.com"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-gold-dust/40 uppercase tracking-widest flex items-center">
-                  <Lock size={14} className="mr-2" /> Password
-                </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="w-full bg-transparent border-b border-gold-border/20 py-3 focus:border-brand-gold outline-none font-sans text-champagne transition-colors"
-                  placeholder="••••••••"
-                />
-              </div>
 
               {error && (
                 <motion.p
@@ -181,7 +221,7 @@ export default function AuthPage() {
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-obsidian"></div>
                 ) : (
                   <>
-                    <span>{isLogin ? 'Sign In' : 'Sign Up'}</span>
+                    <span>{step === 'verify' ? 'Verify Code' : (isLogin ? 'Sign In' : 'Sign Up')}</span>
                     <ArrowRight size={20} />
                   </>
                 )}
@@ -192,7 +232,11 @@ export default function AuthPage() {
               <p className="text-gold-dust font-sans">
                 {isLogin ? "Don't have an account?" : "Already a member?"}
                 <button
-                  onClick={() => setIsLogin(!isLogin)}
+                  onClick={() => {
+                    setIsLogin(!isLogin);
+                    setStep('auth');
+                    setError(null);
+                  }}
                   className="ml-2 text-brand-gold font-bold hover:underline"
                 >
                   {isLogin ? 'Create one now' : 'Sign in here'}
