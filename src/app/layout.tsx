@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "Nutrique | Daily Nutrition, Pre-Designed",
   description: "Exquisite nuts and dry fruits for the health-conscious luxury consumer.",
   icons: {
-    icon: "/favicon_black.png?v=1",
+    icon: "/favicon.ico?v=1",
   },
 };
 

@@ -1,6 +1,6 @@
 'use server';
 
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseAdmin } from '@/lib/supabase';
 import { cookies } from 'next/headers';
 
 export async function subscribeToNewsletter(formData: FormData) {
@@ -117,8 +117,24 @@ export async function sendVerificationCode(email: string) {
   }
 
   const code = Math.floor(100000 + Math.random() * 900000).toString();
+  const client = supabaseAdmin || supabase;
 
   try {
+    // 1. Check if user already exists
+    const { data: existingUser, error: checkError } = await client
+      .from('profiles')
+      .select('email')
+      .eq('email', email)
+      .maybeSingle();
+
+    if (checkError) {
+      console.error('Error checking existing user:', checkError);
+    }
+
+    if (existingUser) {
+      return { error: 'An account with this email already exists.' };
+    }
+
     const cookieStore = await cookies();
     cookieStore.set('verification_code', code, { maxAge: 60 * 15, httpOnly: true });
     cookieStore.set('verification_email', email, { maxAge: 60 * 15, httpOnly: true });
